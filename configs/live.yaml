@@ -1,0 +1,15 @@
+# Live demo on a Hugging Face ZeroGPU Space (ADR 0019): `demo/live/app.py`.
+
+# Chosen on dev (ADR 0018), at the revision that was measured.
+model: google/gemma-4-12B-it
+revision: 43c9d014b231474fa7212dbb48a762566c2b255d
+
+# Starting values, NOT measured on ZeroGPU yet. A visitor without an account has 2 minutes of
+# GPU per day, and a call may not ask for more than what is left.
+gpu_seconds: 60
+# On dev, 70 of the 73 answers of Gemma have under 4,700 characters; one of the others loops.
+max_new_tokens: 1536
+
+max_question_chars: 500
+# Questions offered as examples: ids of configs/demo.yaml
+examples: [suitability, independent-advice, costs, best-execution, trading-venue]

@@ -1,0 +1,10 @@
+# Secret scan (.github/workflows/security.yml). Default rules plus one exception.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Keys of the LLM call cache: sha256 of model + prompt, not credentials"
+condition = "AND"
+paths = ['''^data/cache/llm_calls\.jsonl$''']
+regexTarget = "line"
+regexes = ['''"key": "[0-9a-f]{64}"''']

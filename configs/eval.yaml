@@ -1,0 +1,140 @@
+# Evaluation configuration (Phase 3: golden set and baseline).
+#
+# The holdout split is generated ONCE with `python -m mifid_compass.eval.split` and
+# committed: eval/golden/holdout.yaml is then the source of truth. Re-running the CLI
+# never overwrites it without --force (it prints the differences instead).
+
+seed: mifid-compass-golden-v1
+
+# Stratified holdout: per section, the Q&As with the lowest sha256(seed:doc_id:unit_id)
+# are held out, floor(holdout_fraction * n + 0.5) of them, and at least min_per_section
+# when the section has 2+ Q&As.
+holdout_fraction: 0.25
+min_per_section: 1
+holdout_sources:
+  - esma-qa-investor-protection
+  - cnmv-faq-mifid2-es
+
+holdout_path: eval/golden/holdout.yaml
+golden_path: eval/golden/golden.yaml
+out_of_scope_path: eval/golden/out_of_scope.yaml
+reports_dir: eval/reports
+
+# Retrieval metrics are reported at these cut-offs; retrieve_depth is how many chunks
+# are fetched per query before de-duplicating by unit (must be >= max(k_values)).
+k_values: [1, 3, 5, 10, 20]
+retrieve_depth: 50
+
+# Legal acts: groups of doc_ids (language versions of the same act) and the names used
+# to cite them in Q&A answers, used to resolve references such as "Article 25(2) of
+# MiFID II" or "artículo 54 del Reglamento Delegado" to (act, unit_id).
+acts:
+  mifid2:
+    doc_ids: [mifid2-en, mifid2-es]
+    aliases:
+      - MiFID II
+      - MiFID
+      - Directive 2014/65/EU
+      - Directive 2014/65
+      - Directiva 2014/65/UE
+      - Directiva MiFID II
+  mifir:
+    doc_ids: [mifir-en]
+    aliases:
+      - MiFIR
+      - Regulation (EU) No 600/2014
+      - Regulation (EU) 600/2014
+      - Regulation 600/2014
+      - Reglamento (UE) n.º 600/2014
+      - Reglamento (UE) 600/2014
+  dr-2017-565:
+    doc_ids: [dr-2017-565-en]
+    aliases:
+      - MiFID II Delegated Regulation
+      - Delegated Regulation
+      - Commission Delegated Regulation (EU) 2017/565
+      - Delegated Regulation (EU) 2017/565
+      - Regulation (EU) 2017/565
+      - Reglamento Delegado (UE) 2017/565
+      - Reglamento Delegado de MiFID II
+      - Reglamento Delegado
+      - RD 565/2017
+  dd-2017-593:
+    doc_ids: [dd-2017-593-en]
+    aliases:
+      - MiFID II Delegated Directive
+      - Delegated Directive
+      - Commission Delegated Directive (EU) 2017/593
+      - Delegated Directive (EU) 2017/593
+      - Directive (EU) 2017/593
+      - Directiva Delegada (UE) 2017/593
+      - Directiva Delegada de MiFID II
+      - Directiva Delegada
+      - DD  # used by the ESMA Q&As: "Article 13(8) of the DD"
+  ley-6-2023:
+    doc_ids: [ley-6-2023-es]
+    aliases:
+      - LMVSI
+      - Ley 6/2023
+      - Ley de los Mercados de Valores y de los Servicios de Inversión
+      - Ley del Mercado de Valores y de los Servicios de Inversión
+
+# Case-specific resolutions for the only citations of the held-out Q&As that name no act
+# and are not repeated elsewhere in the same Q&A with their act (3 of the 69 items). The
+# general rule (a citation without an act stays unresolved) is unchanged: each entry
+# applies only to its item and citation, and its references are labelled source: manual.
+reference_overrides:
+  - item: esma-qa-investor-protection:q-6.2
+    citation: Article 40(5)
+    resolve_to:
+      - {act: dr-2017-565, unit_id: art-40, paragraph: "5"}
+    reason: >-
+      The answer explains Article 38(1)(d) of the MiFID II Delegated Regulation and adds
+      "consistent with Article 40(5), which states that, during the placing process...":
+      Article 40(5) of Delegated Regulation 2017/565 (additional requirements on placing).
+  - item: esma-qa-investor-protection:q-7.4
+    citation: Article 24, paragraphs (7), (8) and (9)
+    resolve_to:
+      - {act: mifid2, unit_id: art-24, paragraph: "7"}
+      - {act: mifid2, unit_id: art-24, paragraph: "8"}
+      - {act: mifid2, unit_id: art-24, paragraph: "9"}
+    reason: >-
+      "EU/EEA firms subject to MiFID II inducements rules must comply with these
+      requirements (Article 24, paragraphs (7), (8) and (9), and the relevant level two
+      provisions)": the inducement paragraphs of Article 24 of MiFID II.
+  - item: cnmv-faq-mifid2-es:q-11.12
+    citation: artículo 50.1
+    resolve_to:
+      - {act: dr-2017-565, unit_id: art-50, paragraph: "1"}
+    reason: >-
+      The answer cites "artículo 50.1" without naming the act, right after Article 60(2) of
+      Delegated Regulation 2017/565 and about portfolio management: Article 50(1) of the same
+      act (information on costs and associated charges). Found while generating the draft: confirm
+      when reviewing the item.
+
+
+# Cross leakage (ADR 0005): indexed CNMV Q&As that reproduce or point to held-out ESMA
+# Q&As. `python -m mifid_compass.eval.cross_leakage` lists the candidates (explicit
+# references and bge-m3 similarity above these thresholds) for manual review; confirmed
+# ones go to `excluded_only` in eval/golden/holdout.yaml.
+cross_leakage:
+  target_doc: esma-qa-investor-protection
+  candidate_doc: cnmv-faq-mifid2-es
+  similarity_threshold: 0.80  # cosine of the whole Q&As (question + answer)
+  paragraph_threshold: 0.85  # cosine of the most similar pair of paragraphs
+  min_paragraph_words: 15
+
+# Dev/test split of the golden set (ADR 0006), frozen in golden_split_path by
+# `python -m mifid_compass.eval.golden_split`. Each source (ESMA, CNMV) sends
+# floor(test_fraction * N + 0.5) items to test, spread over its sections by largest
+# remainder; within a section, the lowest sha256(seed:dev-test:item_id) go first.
+# eval.retrieval evaluates on dev by default; --split test only at the end of a phase.
+golden_split_path: eval/golden/golden_split.yaml
+test_fraction: 0.3333333333
+
+# Percentile bootstrap over the evaluated items: 95% confidence interval of every metric
+# in the reports, and the paired comparison of two runs (eval.compare).
+bootstrap:
+  resamples: 1000
+  seed: 20260
+  confidence: 0.95

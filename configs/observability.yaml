@@ -1,0 +1,28 @@
+# Tracing of /ask requests (ADR 0013): latency per stage, tokens and cost per query.
+# Langfuse credentials are environment variables (MIFID_LANGFUSE_*, see .env.example);
+# without them traces only go to the local JSONL file.
+
+enabled: true
+
+# One JSON line per request; summarise with `python -m mifid_compass.observability.report`.
+jsonl_path: data/traces/traces.jsonl
+
+# Record the question, prompts and answer in the spans. The corpus is public regulation;
+# set to false if questions may contain client data.
+capture_content: true
+max_content_chars: 4000
+
+# Prices per million tokens, keyed by model id (the LLM name without "provider:").
+# Free tiers are 0, so the cost per query is reported as 0 rather than unknown. To estimate
+# what a paid model would cost, add it with the prices from the provider's pricing page.
+currency: USD
+prices:
+  gemini-3.5-flash-lite: {input_per_mtok: 0.0, output_per_mtok: 0.0} # AI Studio free tier
+  # retired name, routed by Google to gemini-3.5-flash-lite since 2026-12-01: kept for old traces
+  gemini-2.5-flash: {input_per_mtok: 0.0, output_per_mtok: 0.0}      # AI Studio free tier
+  openai/gpt-oss-120b: {input_per_mtok: 0.0, output_per_mtok: 0.0}   # Groq free tier
+  qwen2.5:7b-instruct: {input_per_mtok: 0.0, output_per_mtok: 0.0}   # Ollama, local
+  # Paid. List prices on 2026-12-22: https://platform.claude.com/docs/en/about-claude/pricing
+  claude-opus-5-6: {input_per_mtok: 4.0, output_per_mtok: 20.0}
+  claude-sonnet-5-6: {input_per_mtok: 2.0, output_per_mtok: 10.0}
+  claude-haiku-5-5: {input_per_mtok: 0.1, output_per_mtok: 0.5}      # prompts up to 100K tokens

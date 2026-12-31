@@ -1,0 +1,14 @@
+# Phase 6 reference (ADR 0011): the Phase 5 prompt answer-v1, kept to reproduce the baseline
+# rows (p6-gen-default-dev) and to compare on test. Everything else = configs/generation.yaml.
+
+k: 50
+prompt_version: answer-v1
+context:
+  mode: children
+  max_sources: 10
+  max_tokens: 8000
+json_mode: true
+repair_attempts: 1
+abstention_message: >-
+  No encuentro en las fuentes indexadas información suficiente para responder con citas a
+  esta pregunta.

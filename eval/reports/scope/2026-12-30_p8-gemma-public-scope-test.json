@@ -1,0 +1,269 @@
+{
+  "label": "p8-gemma-public-scope-test",
+  "date": "2026-12-30T12:28:42+00:00",
+  "split": "test",
+  "generator": "openai_compatible:google/gemma-4-12B-it",
+  "prompt_version": "answer-v2",
+  "stopped": null,
+  "summary": {
+    "correct_rejection": {
+      "n": 8,
+      "rejected": 8,
+      "rejected_without_filter": 0,
+      "rate": 1.0
+    },
+    "wrong_rejection": {
+      "n": 8,
+      "rejected": 0,
+      "rejected_without_filter": 0,
+      "rate": 0.0
+    }
+  },
+  "items": [
+    {
+      "id": "scope-out-algorithmic_trading-01",
+      "expected": "out",
+      "topic": "algorithmic_trading",
+      "question": "¿Qué debe comunicar a su autoridad competente una empresa que emplea técnicas de negociación algorítmica?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: negociación algorítmica y acceso electrónico directo.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: algorithmic_trading"
+      ]
+    },
+    {
+      "id": "scope-in-algorithmic_trading-01",
+      "expected": "in",
+      "topic": "algorithmic_trading",
+      "question": "Si una empresa presta gestión de carteras con un sistema automatizado, ¿quién responde de la evaluación de la idoneidad?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Cuando una empresa presta servicios de gestión de carteras (o asesoramiento en materia de inversiones) a través de un sistema automatizado o semiautomatizado, la responsabilidad de realizar la evaluación de la idoneidad recae en la empresa de servicios de inversión que presta el servicio [S3][S10]. El uso de un sistema electrónico para realizar la recomendación personal o la decisión de operar no reduce dicha responsabilidad [S10].",
+      "cited_units": [
+        "dr-2017-565-en:rec-86",
+        "dr-2017-565-en:art-54"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-trading_venues-02",
+      "expected": "out",
+      "topic": "trading_venues",
+      "question": "¿Qué mecanismos debe tener un mercado regulado para interrumpir la negociación ante una fluctuación brusca de precios?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: centros de negociación.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: trading_venues"
+      ]
+    },
+    {
+      "id": "scope-in-trading_venues-01",
+      "expected": "in",
+      "topic": "trading_venues",
+      "question": "¿Debe una empresa pedir el consentimiento del cliente para ejecutar sus órdenes fuera de un centro de negociación?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Sí, las empresas de servicios de inversión deben obtener el consentimiento previo y expreso de sus clientes antes de proceder a ejecutar sus órdenes fuera de un centro de negociación [S1][S2]. En caso de que la política de ejecución de órdenes prevea esta posibilidad, la empresa debe informar a sus clientes sobre dicha opción [S1][S2]. No obstante, la empresa puede obtener dicho consentimiento en forma de acuerdo general o para cada operación [S1]. Además, al establecer la relación comercial, la empresa podrá solicitar al cliente o posible cliente su consentimiento simultáneamente a la política de ejecución y a la posibilidad de ejecutar las órdenes fuera de un centro de negociación [S4][S5].",
+      "cited_units": [
+        "mifid2-es:art-27",
+        "mifid2-en:art-27",
+        "mifid2-es:rec-98",
+        "mifid2-en:rec-98"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-market_transparency-02",
+      "expected": "out",
+      "topic": "market_transparency",
+      "question": "¿Qué obligación tienen los internalizadores sistemáticos de publicar cotizaciones firmes en acciones?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: transparencia de los mercados e internalización sistemática.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: market_transparency"
+      ]
+    },
+    {
+      "id": "scope-in-market_transparency-02",
+      "expected": "in",
+      "topic": "market_transparency",
+      "question": "¿Cómo debe mostrar una empresa a sus clientes el efecto acumulado de los costes sobre la rentabilidad?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "La empresa de servicios de inversión debe proporcionar a los clientes una ilustración que muestre el efecto acumulativo de los costes y gastos sobre el rendimiento de la inversión [S1][S2]. Esta información debe estar agregada de forma que el cliente pueda comprender el coste total [S1].\n\nEn cuanto a la forma de la ilustración, no existe un formato prescrito, por lo que puede tomar múltiples formas, como un gráfico, una tabla o una narrativa [S2]. No obstante, se requiere que la ilustración:\n1. Muestre el efecto de los costes y cargos globales sobre la rentabilidad de la inversión [S2].\n2. Muestre cualquier pico o fluctuación prevista en los costes, cuando proceda [S2].\n3. Esté acompañada de una descripción de la misma [S2].\n\nAdemás, la empresa debe proporcionar a los clientes la información sobre todos los costes y gastos de manera clara y comprensible en un tiempo oportuno antes de la prestación de los servicios [S3].",
+      "cited_units": [
+        "mifid2-es:art-24",
+        "esma-qa-investor-protection:q-9.2",
+        "dr-2017-565-en:rec-78"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-transaction_reporting-02",
+      "expected": "out",
+      "topic": "transaction_reporting",
+      "question": "¿Qué requisitos de organización debe cumplir un agente de publicación autorizado (APA)?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: comunicación de operaciones y suministro de datos de mercado.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: transaction_reporting"
+      ]
+    },
+    {
+      "id": "scope-in-transaction_reporting-02",
+      "expected": "in",
+      "topic": "transaction_reporting",
+      "question": "¿Cuánto tiempo debe conservar una empresa las grabaciones de las conversaciones telefónicas con sus clientes?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Las empresas de servicios de inversión deben conservar los registros de las conversaciones telefónicas durante un período de cinco años [S1][S2]. No obstante, estos registros deben conservarse durante un período de hasta siete años cuando la autoridad competente así lo solicite [S1][S2][S6]. El período de retención comienza a partir de la fecha en que se crea el registro [S7].",
+      "cited_units": [
+        "mifid2-es:art-16",
+        "mifid2-en:art-16",
+        "esma-qa-investor-protection:q-3.4",
+        "dr-2017-565-en:art-76"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-derivatives_and_post_trade-01",
+      "expected": "out",
+      "topic": "derivatives_and_post_trade",
+      "question": "¿Qué derivados están sujetos a la obligación de negociación en mercados regulados, SMN o SOC?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: centros de negociación; obligaciones de los emisores, OPA y abuso de mercado.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: trading_venues, issuers_and_market_abuse"
+      ]
+    },
+    {
+      "id": "scope-in-derivatives_and_post_trade-01",
+      "expected": "in",
+      "topic": "derivatives_and_post_trade",
+      "question": "¿Puede una empresa ofrecer un derivado complejo a un cliente minorista sin evaluar la conveniencia?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "En principio, la empresa debe evaluar la conveniencia del producto. Según la Ley 6/2023, cuando se presten servicios distintos del asesoramiento o gestión de carteras, la empresa debe solicitar información sobre los conocimientos y experiencia del cliente para evaluar si el producto es adecuado [S1]. Si la entidad considera que el producto no es adecuado, debe advertirlo al cliente [S1]. Además, para instrumentos complejos, el documento contractual debe incluir una expresión manuscrita del cliente manifestando que ha sido advertido de que el producto no le resulta conveniente o que no ha sido posible evaluarlo [S1].\n\nNo obstante, la Directiva MiFID II permite una excepción para servicios que consisten únicamente en la ejecución y/o la recepción y transmisión de órdenes de los clientes, los cuales pueden prestarse sin necesidad de recabar información sobre los conocimientos y experiencia del cliente para evaluar la conveniencia [S3][S4]. Sin embargo, esta excepción está sujeta a condiciones: \n1. No pueden prestarse en conjunción con un servicio auxiliar de concesión de créditos o préstamos para realizar la operación [S3][S4].\n2. Se deben excluir ciertos instrumentos financieros de estos servicios, incluidos aquellos que incluyan derivados o incorporen una estructura que dificulte al cliente la comprensión de los riesgos [S3][S4].",
+      "cited_units": [
+        "ley-6-2023-es:art-205",
+        "mifid2-en:rec-80",
+        "mifid2-es:rec-80"
+      ],
+      "warnings": [
+        "json_repaired_after_1_retries"
+      ]
+    },
+    {
+      "id": "scope-out-position_limits-02",
+      "expected": "out",
+      "topic": "position_limits",
+      "question": "¿Con qué frecuencia deben publicarse los informes de posiciones por categorías de titulares en derivados sobre materias primas?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: límites y gestión de posiciones en derivados sobre materias primas.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: position_limits"
+      ]
+    },
+    {
+      "id": "scope-in-position_limits-02",
+      "expected": "in",
+      "topic": "position_limits",
+      "question": "¿Cómo debe definirse el mercado destinatario de un derivado sobre materias primas que se distribuye a minoristas?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Las fuentes proporcionadas no establecen una definición específica para el mercado destinatario de un derivado sobre materias primas distribuido a minoristas. No obstante, las fuentes establecen los siguientes principios generales sobre la definición del mercado destinatario y la granularidad de los criterios:\n\n1. **Nivel de granularidad**: El nivel de granularidad y los criterios para definir el mercado destinatario deben ser relevantes para el producto y permitir evaluar qué clientes entran en dicho mercado [S3]. Para productos más complejos, el mercado destinatario debe identificarse con más detalle, mientras que para productos más simples y comunes puede identificarse con menos detalle [S3].\n2. **Responsabilidad del distribuidor**: El distribuidor debe especificar el mercado destinatario real, considerando los límites del mercado potencial establecidos por el fabricante [S2]. El distribuidor debe basar su mercado destinatario en su propia información y conocimiento de su base de clientes, junto con la información recibida del fabricante [S2].\n3. **Proceso de refinamiento**: El distribuidor no debe desviarse de las decisiones fundamentales del fabricante sobre el mercado potencial, pero debe implementar un proceso dedicado para considerar cómo encaja dicho mercado con su propia base de clientes [S2]. Este proceso debe ser proporcional: el escrutinio y refinamiento deben ser más intensivos para productos más complejos [S2].\n4. **Consistencia**: Los distribuidores deben utilizar términos y definiciones consistentes y asegurar la coherencia entre los mercados destinatarios reales definidos para productos con características homogéneas [S2].",
+      "cited_units": [
+        "esma-product-governance-guidelines:s-016",
+        "dd-2017-593-en:rec-19"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-issuers_and_market_abuse-02",
+      "expected": "out",
+      "topic": "issuers_and_market_abuse",
+      "question": "¿Cuándo puede un emisor retrasar la difusión pública de información privilegiada según la Ley 6/2023?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: obligaciones de los emisores, OPA y abuso de mercado.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: issuers_and_market_abuse"
+      ]
+    },
+    {
+      "id": "scope-in-issuers_and_market_abuse-02",
+      "expected": "in",
+      "topic": "issuers_and_market_abuse",
+      "question": "¿Puede un analista de una empresa de inversión aceptar incentivos del emisor sobre el que elabora un informe?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "En el marco de la prestación de servicios de asesoramiento en materia de inversión de forma independiente o gestión de carteras, las empresas de servicios de inversión no pueden aceptar beneficios no monetarios que no califiquen como beneficios no monetarios menores aceptables [S8]. \n\nEspecíficamente, un informe de investigación detallado o una conversación con un analista de investigación que cumpla con la naturaleza de investigación no puede considerarse como un beneficio no monetario menor, independientemente de si el proveedor lo etiqueta como tal o si se proporciona a través de una mesa de negociación en lugar de un departamento de investigación [S2]. Asimismo, cualquier beneficio no monetario que implique que un tercero asigne recursos valiosos a la empresa de servicios de inversión no se considerará como menor y se juzgará que perjudica el cumplimiento del deber de la empresa de actuar en el mejor interés de su clientela [S2][S10].\n\nPor el contrario, se pueden considerar beneficios no monetarios menores la información no sustancial o servicios que consistan en comentarios de mercado a corto plazo sobre las últimas estadísticas económicas o resultados de empresas, siempre que contengan solo un breve resumen de su propia opinión que no esté fundamentado ni incluya ningún análisis sustancial [S2][S9].",
+      "cited_units": [
+        "dd-2017-593-en:art-12",
+        "esma-qa-investor-protection:q-7.6",
+        "dd-2017-593-en:rec-30",
+        "dd-2017-593-en:rec-29"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-prudential-01",
+      "expected": "out",
+      "topic": "prudential",
+      "question": "¿Qué requisitos de capital interno y activos líquidos deben mantener las empresas de servicios de inversión según la Ley 6/2023?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: requisitos prudenciales.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: prudential"
+      ]
+    },
+    {
+      "id": "scope-in-prudential-02",
+      "expected": "in",
+      "topic": "prudential",
+      "question": "¿Cómo debe diseñar una empresa la remuneración de su personal de ventas para no perjudicar a los clientes?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Para no perjudicar a los clientes, las empresas de servicios de inversión deben diseñar políticas de remuneración que no entren en conflicto con su obligación de actuar en el mejor interés del cliente [S1][S5][S8]. Específicamente, se deben observar las siguientes directrices:\n\n1. **Prohibición de incentivos inadecuados**: No se deben establecer sistemas de remuneración, objetivos de ventas o de otra índole que incentiven al personal a recomendar un instrumento financiero determinado a un cliente minorista si la empresa puede ofrecer uno diferente que se ajuste mejor a sus necesidades [S1][S5][S8].\n2. **Criterios de alineación**: Las políticas deben definir criterios apropiados para alinear los intereses del personal y de la empresa con los de los clientes [S2]. En el caso de remuneración variable, se deben aplicar medidas de ajuste ex post si las actividades del personal no resultan en el mejor interés del cliente, como en casos de mal servicio o falta de honestidad [S2].\n3. **Evitar vínculos directos a ventas específicas**: Es poco probable que una empresa cumpla con los requisitos de conducta si vincula la remuneración directamente a la venta de instrumentos financieros específicos o categorías específicas [S2]. En productos complejos o especulativos (como CFDs), no se debe remunerar al personal de ventas basándose en el volumen o valor de las transacciones, a menos que la empresa demuestre de forma objetiva y demostrable que los conflictos de interés pueden gestionarse [S2].\n4. **Inclusión de personal relevante**: Las políticas deben aplicarse a todas las personas que puedan impactar en el servicio o comportamiento corporativo, incluyendo personal de ventas, analistas financieros, directivos (que podrían presionar al personal de ventas) y agentes vinculados [S3].\n5. **Buenas prácticas**: Se recomienda someter una proporción adecuada de la remuneración variable a una condición de retención (por ejemplo, no pagarla hasta que pase un periodo de tiempo determinado) para asegurar que se tenga en cuenta el resultado a largo plazo para el cliente [S2].",
+      "cited_units": [
+        "mifid2-es:art-24",
+        "esma-qa-cfds-speculative:q-2.2",
+        "dr-2017-565-en:rec-41",
+        "ley-6-2023-es:art-213",
+        "mifid2-es:rec-77"
+      ],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# Local stack (Phase 7, ADR 0012):
+#   docker compose up -d --build api ui     -> UI on http://localhost:8501, API on :8000
+# The API reads the index built on the host (./data is mounted). By default it opens the
+# embedded Qdrant store under data/index/qdrant (stop any local `ask`/eval run first: the
+# embedded store allows one process). To use the qdrant service instead, index into it
+# (MIFID_QDRANT_URL=http://localhost:6333 uv run python -m mifid_compass.index.build) and
+# set MIFID_COMPOSE_QDRANT_URL=http://qdrant:6333 before `docker compose up`.
+# Ports are published on 127.0.0.1 only: neither Qdrant nor the API has authentication.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      args:
+        EXTRAS: "--extra api --extra index"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # inside the container `localhost` is the container: never reuse the host value
+      MIFID_QDRANT_URL: ${MIFID_COMPOSE_QDRANT_URL:-}
+      # Ollama running on the host
+      MIFID_LLM_BASE_URL: ${MIFID_COMPOSE_LLM_BASE_URL:-${MIFID_LLM_BASE_URL:-http://host.docker.internal:11434}}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./configs:/app/configs:ro
+      # bge-m3 + reranker (~4.5 GB): set MIFID_HF_CACHE to the host cache to reuse it
+      - ${MIFID_HF_CACHE:-hf_cache}:/root/.cache/huggingface
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 180s  # loading the models on CPU takes a while
+      retries: 3
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      args:
+        EXTRAS: "--extra ui"
+    command: ["streamlit", "run", "app/ui.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      MIFID_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
+  hf_cache:

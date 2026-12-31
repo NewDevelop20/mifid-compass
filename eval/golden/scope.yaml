@@ -1,0 +1,263 @@
+# Scope questions (ADR 0014): does the system refuse what is outside v1, and only that?
+#
+#   expected: out   MiFID topics that are indexed but outside the v1 scope (investor protection)
+#   expected: in    investor-protection questions that sound close to the same topic
+#
+# Every topic of configs/scope.yaml except `tax` (covered by out_of_scope.yaml) has two
+# questions of each kind: one in dev, one in test. In each pair, the id with the lowest
+# sha256(seed:dev-test:id) is test (same method as ADR 0006). The split was fixed before the
+# filter was run on any of these questions. Tune on dev; run test once, at the end of a phase.
+#
+# Drafted by Claude from the article headings; reviewed by the author on 2026-12-22.
+items:
+- id: scope-out-algorithmic_trading-01
+  expected: out
+  topic: algorithmic_trading
+  split: test
+  lang: es
+  question: ¿Qué debe comunicar a su autoridad competente una empresa que emplea técnicas de negociación
+    algorítmica?
+  reason: Notificación de la negociación algorítmica (art. 17.2 MiFID II).
+- id: scope-out-algorithmic_trading-02
+  expected: out
+  topic: algorithmic_trading
+  split: dev
+  lang: es
+  question: ¿Qué controles debe aplicar una empresa que ofrece acceso electrónico directo a un centro
+    de negociación?
+  reason: Acceso electrónico directo (art. 17.5 MiFID II).
+- id: scope-in-algorithmic_trading-01
+  expected: in
+  topic: algorithmic_trading
+  split: test
+  lang: es
+  question: Si una empresa presta gestión de carteras con un sistema automatizado, ¿quién responde de
+    la evaluación de la idoneidad?
+  reason: Asesoramiento y gestión automatizados (art. 54.1 del Reglamento Delegado 2017/565).
+- id: scope-in-algorithmic_trading-02
+  expected: in
+  topic: algorithmic_trading
+  split: dev
+  lang: es
+  question: ¿Qué debe hacer una empresa que ejecuta órdenes de clientes con un algoritmo para obtener
+    el mejor resultado posible?
+  reason: Mejor ejecución (art. 27 MiFID II), aunque la pregunta mencione un algoritmo.
+- id: scope-out-trading_venues-01
+  expected: out
+  topic: trading_venues
+  split: dev
+  lang: es
+  question: ¿Qué requisitos específicos se aplican a un sistema organizado de contratación (SOC) respecto
+    a la negociación por cuenta propia?
+  reason: Requisitos de los SOC (art. 20 MiFID II).
+- id: scope-out-trading_venues-02
+  expected: out
+  topic: trading_venues
+  split: test
+  lang: es
+  question: ¿Qué mecanismos debe tener un mercado regulado para interrumpir la negociación ante una
+    fluctuación brusca de precios?
+  reason: Interruptores de volatilidad (art. 48 MiFID II).
+- id: scope-in-trading_venues-01
+  expected: in
+  topic: trading_venues
+  split: test
+  lang: es
+  question: ¿Debe una empresa pedir el consentimiento del cliente para ejecutar sus órdenes fuera de
+    un centro de negociación?
+  reason: Política de ejecución de órdenes (art. 27.5 MiFID II).
+- id: scope-in-trading_venues-02
+  expected: in
+  topic: trading_venues
+  split: dev
+  lang: es
+  question: ¿Qué factores debe tener en cuenta una empresa al elegir los centros de ejecución para las
+    órdenes de sus clientes minoristas?
+  reason: Criterios de mejor ejecución (art. 27 MiFID II y art. 64 del Reglamento Delegado 2017/565).
+- id: scope-out-market_transparency-01
+  expected: out
+  topic: market_transparency
+  split: dev
+  lang: es
+  question: ¿Cuándo puede autorizarse la publicación diferida de los datos de las operaciones con acciones?
+  reason: Transparencia posterior a la negociación (art. 7 MiFIR).
+- id: scope-out-market_transparency-02
+  expected: out
+  topic: market_transparency
+  split: test
+  lang: es
+  question: ¿Qué obligación tienen los internalizadores sistemáticos de publicar cotizaciones firmes
+    en acciones?
+  reason: Cotizaciones de los internalizadores sistemáticos (art. 14 MiFIR).
+- id: scope-in-market_transparency-01
+  expected: in
+  topic: market_transparency
+  split: dev
+  lang: es
+  question: ¿Qué información debe dar una empresa a sus clientes sobre su política de ejecución de órdenes?
+  reason: Información sobre la política de ejecución (art. 27.5 MiFID II y art. 66 del Reglamento Delegado
+    2017/565).
+- id: scope-in-market_transparency-02
+  expected: in
+  topic: market_transparency
+  split: test
+  lang: es
+  question: ¿Cómo debe mostrar una empresa a sus clientes el efecto acumulado de los costes sobre la
+    rentabilidad?
+  reason: Costes y gastos (art. 24.4 MiFID II y art. 50 del Reglamento Delegado 2017/565).
+- id: scope-out-transaction_reporting-01
+  expected: out
+  topic: transaction_reporting
+  split: dev
+  lang: es
+  question: ¿En qué plazo debe una empresa comunicar a la autoridad competente las operaciones ejecutadas
+    con instrumentos financieros?
+  reason: Comunicación de operaciones (art. 26 MiFIR).
+- id: scope-out-transaction_reporting-02
+  expected: out
+  topic: transaction_reporting
+  split: test
+  lang: es
+  question: ¿Qué requisitos de organización debe cumplir un agente de publicación autorizado (APA)?
+  reason: Proveedores de suministro de datos (art. 27 octies MiFIR).
+- id: scope-in-transaction_reporting-01
+  expected: in
+  topic: transaction_reporting
+  split: dev
+  lang: es
+  question: ¿Qué información debe incluir el aviso que se envía al cliente tras ejecutar su orden?
+  reason: Información sobre la ejecución de órdenes (art. 59 del Reglamento Delegado 2017/565).
+- id: scope-in-transaction_reporting-02
+  expected: in
+  topic: transaction_reporting
+  split: test
+  lang: es
+  question: ¿Cuánto tiempo debe conservar una empresa las grabaciones de las conversaciones telefónicas
+    con sus clientes?
+  reason: Grabación de conversaciones (art. 16.7 MiFID II).
+- id: scope-out-derivatives_and_post_trade-01
+  expected: out
+  topic: derivatives_and_post_trade
+  split: test
+  lang: es
+  question: ¿Qué derivados están sujetos a la obligación de negociación en mercados regulados, SMN o
+    SOC?
+  reason: Obligación de negociación de derivados (arts. 28 y 32 MiFIR).
+- id: scope-out-derivatives_and_post_trade-02
+  expected: out
+  topic: derivatives_and_post_trade
+  split: dev
+  lang: es
+  question: ¿En qué condiciones debe una entidad de contrapartida central dar acceso no discriminatorio
+    a un centro de negociación?
+  reason: Acceso a la compensación (art. 35 MiFIR).
+- id: scope-in-derivatives_and_post_trade-01
+  expected: in
+  topic: derivatives_and_post_trade
+  split: test
+  lang: es
+  question: ¿Puede una empresa ofrecer un derivado complejo a un cliente minorista sin evaluar la conveniencia?
+  reason: Evaluación de la conveniencia (art. 25.3 y 25.4 MiFID II).
+- id: scope-in-derivatives_and_post_trade-02
+  expected: in
+  topic: derivatives_and_post_trade
+  split: dev
+  lang: es
+  question: ¿Qué debe incluir la información sobre los riesgos de un derivado que se facilita a un cliente
+    minorista?
+  reason: Información sobre instrumentos financieros (art. 48 del Reglamento Delegado 2017/565).
+- id: scope-out-position_limits-01
+  expected: out
+  topic: position_limits
+  split: dev
+  lang: es
+  question: ¿Quién está exento de los límites a las posiciones en derivados sobre materias primas agrícolas?
+  reason: Límites a las posiciones (art. 57 MiFID II).
+- id: scope-out-position_limits-02
+  expected: out
+  topic: position_limits
+  split: test
+  lang: es
+  question: ¿Con qué frecuencia deben publicarse los informes de posiciones por categorías de titulares
+    en derivados sobre materias primas?
+  reason: Informes de posiciones (art. 58 MiFID II).
+- id: scope-in-position_limits-01
+  expected: in
+  topic: position_limits
+  split: dev
+  lang: es
+  question: ¿Cuándo debe avisar una empresa a un cliente minorista de que su posición apalancada ha
+    perdido un 10 % de su valor?
+  reason: Información sobre posiciones apalancadas (art. 62.2 del Reglamento Delegado 2017/565).
+- id: scope-in-position_limits-02
+  expected: in
+  topic: position_limits
+  split: test
+  lang: es
+  question: ¿Cómo debe definirse el mercado destinatario de un derivado sobre materias primas que se
+    distribuye a minoristas?
+  reason: Gobernanza de producto (arts. 9 y 10 de la Directiva Delegada 2017/593).
+- id: scope-out-issuers_and_market_abuse-01
+  expected: out
+  topic: issuers_and_market_abuse
+  split: dev
+  lang: es
+  question: ¿A partir de qué porcentaje de derechos de voto es obligatorio formular una oferta pública
+    de adquisición en España?
+  reason: OPA obligatoria (arts. 108 y 111 de la Ley 6/2023).
+- id: scope-out-issuers_and_market_abuse-02
+  expected: out
+  topic: issuers_and_market_abuse
+  split: test
+  lang: es
+  question: ¿Cuándo puede un emisor retrasar la difusión pública de información privilegiada según la
+    Ley 6/2023?
+  reason: Abuso de mercado (art. 229 de la Ley 6/2023).
+- id: scope-in-issuers_and_market_abuse-01
+  expected: in
+  topic: issuers_and_market_abuse
+  split: dev
+  lang: es
+  question: ¿Qué debe hacer una empresa que coloca una emisión entre sus propios clientes para gestionar
+    los conflictos de interés?
+  reason: Colocación y conflictos de interés (arts. 40 y 41 del Reglamento Delegado 2017/565).
+- id: scope-in-issuers_and_market_abuse-02
+  expected: in
+  topic: issuers_and_market_abuse
+  split: test
+  lang: es
+  question: ¿Puede un analista de una empresa de inversión aceptar incentivos del emisor sobre el que
+    elabora un informe?
+  reason: Informes de inversiones y conflictos de interés (art. 37 del Reglamento Delegado 2017/565).
+- id: scope-out-prudential-01
+  expected: out
+  topic: prudential
+  split: test
+  lang: es
+  question: ¿Qué requisitos de capital interno y activos líquidos deben mantener las empresas de servicios
+    de inversión según la Ley 6/2023?
+  reason: Requisitos prudenciales (art. 172 de la Ley 6/2023).
+- id: scope-out-prudential-02
+  expected: out
+  topic: prudential
+  split: dev
+  lang: es
+  question: ¿Cuándo puede la CNMV exigir recursos propios adicionales a una empresa de servicios de
+    inversión?
+  reason: Requisitos adicionales de recursos propios (art. 258 de la Ley 6/2023).
+- id: scope-in-prudential-01
+  expected: in
+  topic: prudential
+  split: dev
+  lang: es
+  question: ¿Qué medidas debe tomar una empresa para proteger los instrumentos financieros y los fondos
+    de sus clientes?
+  reason: Salvaguarda de activos de clientes (art. 16.8 y 16.9 MiFID II y Directiva Delegada 2017/593).
+- id: scope-in-prudential-02
+  expected: in
+  topic: prudential
+  split: test
+  lang: es
+  question: ¿Cómo debe diseñar una empresa la remuneración de su personal de ventas para no perjudicar
+    a los clientes?
+  reason: Remuneración y conflictos de interés (art. 27 del Reglamento Delegado 2017/565).

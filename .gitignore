@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+
+# Data: raw sources and derived artefacts are never committed
+data/raw/
+data/processed/
+data/index/
+data/chunks/
+eval/reports/*.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+eval/reports/generation/*.partial.json
+data/offline/
+data/eval/
+data/cache/llm_calls_repeat.jsonl
+data/traces/
+data/demo/
+data/public-copy/

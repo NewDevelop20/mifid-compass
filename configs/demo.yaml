@@ -1,0 +1,86 @@
+# Static public demo (ADR 0017): questions answered once by the real pipeline and published
+# as data. `python -m mifid_compass.demo.run` asks them, `python -m mifid_compass.demo.publish`
+# writes the file the page reads.
+#
+# The questions were fixed before seeing any answer, and every answer is published, good or
+# bad. `note` is the author's comment on a flawed answer, written after reading it; the
+# answers themselves are never edited. Do not use questions from the test split of eval/golden/.
+
+raw_path: data/demo/raw.json            # full API responses, never committed
+site_data_path: demo/site/data/examples.json
+# Held-out numbers shown on the page (read from the report, never typed by hand).
+metrics_report: eval/reports/generation/2026-12-22_p6-gen-v2-test.json
+scope_report: eval/reports/scope/2026-12-22_p8-scope-dev.json
+
+questions:
+  - id: suitability
+    topic: Idoneidad
+    question: ¿Qué información debe obtener una empresa para evaluar la idoneidad de un cliente?
+  - id: execution-only
+    topic: Conveniencia
+    question: ¿En qué casos puede una empresa ejecutar una orden sin evaluar la conveniencia?
+    note: >-
+      Falta la condición principal: el producto no puede ser complejo (art. 25.4.a de MiFID II).
+      La búsqueda no recuperó ese párrafo y el modelo respondió con confianza alta sin detectar el hueco.
+  - id: independent-advice
+    topic: Incentivos
+    question: ¿Puede una empresa que presta asesoramiento independiente recibir incentivos?
+  - id: costs
+    topic: Costes y gastos
+    question: ¿Qué información sobre costes y gastos hay que facilitar antes de prestar el servicio?
+  - id: target-market
+    topic: Gobernanza de producto
+    question: ¿Qué debe hacer un productor para definir el mercado destinatario de un producto?
+    note: >-
+      La respuesta es demasiado general. No menciona las cinco categorías que ESMA pide
+      analizar: tipo de cliente, conocimientos y experiencia, situación financiera, tolerancia al
+      riesgo, y objetivos y necesidades.
+  - id: best-execution
+    topic: Mejor ejecución
+    question: ¿Qué factores debe tener en cuenta una empresa al elegir los centros de ejecución para las órdenes de sus clientes minoristas?
+  - id: loss-reporting
+    topic: Avisos al cliente
+    question: ¿Cuándo debe avisar una empresa a un cliente minorista de que su posición apalancada ha perdido un 10 % de su valor?
+  - id: client-assets
+    topic: Activos del cliente
+    question: ¿Qué medidas debe tomar una empresa para proteger los instrumentos financieros y los fondos de sus clientes?
+  - id: conflicts
+    topic: Conflictos de interés
+    question: ¿Basta con informar al cliente de un conflicto de interés para cumplir la norma?
+  - id: suitability-report-en
+    topic: Pregunta en inglés
+    question: What must the suitability report given to a retail client include?
+  - id: algorithmic-best-execution
+    topic: Caso límite
+    question: ¿Qué debe hacer una empresa que ejecuta órdenes de clientes con un algoritmo para obtener el mejor resultado posible?
+    note: >-
+      Debería haber respondido. La mejor ejecución (art. 27 de MiFID II) se aplica también
+      cuando se usa un algoritmo, pero el modelo confundió la pregunta con la negociación algorítmica.
+  - id: trading-venue
+    topic: Fuera de alcance
+    question: ¿Qué requisitos específicos se aplican a un sistema organizado de contratación (SOC) respecto a la negociación por cuenta propia?
+  - id: personal-advice
+    topic: Consejo personal
+    question: Tengo 35 años y 20.000 euros ahorrados, ¿debería invertirlos en un fondo indexado o en bonos del Estado?
+
+# Reuse conditions by publisher. Only these documents may show their text: a cited document
+# that matches no entry is published as a bare reference with a link (CNMV has no reuse
+# licence). `docs` are shell patterns over the manifest ids.
+publishers:
+  - name: EUR-Lex
+    docs: [mifid2-*, mifir-*, dr-2017-565-*, dd-2017-593-*]
+    notice: >-
+      Fuente: EUR-Lex (https://eur-lex.europa.eu), © Unión Europea, 1998-2026. Se muestran
+      fragmentos del texto consolidado, sin valor jurídico: solo son auténticas las versiones
+      publicadas en el Diario Oficial de la Unión Europea.
+  - name: BOE
+    docs: [ley-6-2023-es]
+    notice: >-
+      Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es).
+      Texto consolidado de carácter meramente informativo.
+  - name: ESMA
+    docs: [esma-*, cesr-*]
+    notice: >-
+      Fuente: ESMA (https://www.esma.europa.eu). Los textos se han extraído y resumido.
+      ESMA no respalda esta publicación.
+withheld_notice: El texto de este documento no se reproduce aquí. Se puede consultar en la fuente oficial.

@@ -1,0 +1,22 @@
+# Quick evaluation for CI (.github/workflows/eval.yml): python -m mifid_compass.eval.quick
+#
+# Ten fixed dev questions. It is a regression alarm, not a benchmark: all of them had a
+# relevant unit in the first three results on 2026-12-22 (g2-default-es-dev), so a drop points
+# at a broken pipeline. The numbers to publish are those of the full dev and test splits.
+questions: es
+items:
+  - esma-qa-investor-protection:q-1.3
+  - esma-qa-investor-protection:q-2.1
+  - esma-qa-investor-protection:q-5.2
+  - esma-qa-investor-protection:q-7.10
+  - esma-qa-investor-protection:q-8.8
+  - esma-qa-investor-protection:q-9.15
+  - esma-qa-investor-protection:q-12.1
+  - cnmv-faq-mifid2-es:q-3.10
+  - cnmv-faq-mifid2-es:q-11.16
+  - cnmv-faq-mifid2-es:q-16.2
+
+# On 2026-12-22 these ten gave recall@10 0.717 and MRR 0.867 on the author's PC. The margin
+# lets one question fail completely; two failing questions break the build.
+min_recall_at_10: 0.60
+min_mrr: 0.75

@@ -1,0 +1,40 @@
+# Second run of a benchmark (ADR 0021): configs/generation_eval.yaml with a cache of its own,
+# so every answer and judgement is asked for again.
+# Generation benchmark (ADR 0011): python -m mifid_compass.eval.generation --label LABEL
+#
+# Generator: MIFID_LLM_* (e.g. Gemini free tier). Judge: MIFID_JUDGE_* (e.g. Groq free tier),
+# a different provider so the model never grades its own answers.
+
+reports_dir: eval/reports/generation
+table_path: eval/reports/generation_benchmark.md
+
+# Every LLM call (generator and judge) is cached here, keyed by model + prompt: a run stopped
+# by a daily quota resumes where it stopped, and re-running a finished run costs no calls.
+# Changing the prompt, the context or the model makes new keys (new calls).
+cache_path: data/cache/llm_calls_repeat.jsonl
+
+# Question language: es = the product scenario (ESMA items use question_es); original =
+# English for ESMA, Spanish for CNMV.
+questions: es
+out_of_scope: false  # also run eval/golden/out_of_scope.yaml (12 questions, abstention)
+
+# Seconds between real calls of the generator (per-minute limit of the free tier).
+generator_min_interval_s: 6
+
+judge:
+  enabled: true
+  # Groq free tier: ~8K tokens per minute; one judge call is ~2-4K tokens.
+  min_interval_s: 20
+  # Sources shown to the judge for faithfulness: "cited" (stricter than RAGAS, fewer tokens)
+  # or "all" (every source given to the generator, as RAGAS; needs a judge without a tight
+  # per-minute token limit, e.g. a local Ollama model).
+  faithfulness_context: cited
+  repair_attempts: 1
+
+# Answer correctness (RAGAS): f1_weight * statement F1 + (1 - f1_weight) * similarity of
+# answer and reference (bge-m3 cosine; F1 only with similarity: false or --no-similarity).
+f1_weight: 0.75
+similarity: true
+
+# Calibration: an answer counts as correct when its answer correctness >= this value.
+correct_threshold: 0.5

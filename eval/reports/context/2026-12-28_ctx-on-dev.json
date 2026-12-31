@@ -1,0 +1,959 @@
+{
+  "label": "ctx-on-dev",
+  "date": "2026-12-28T08:56:51+00:00",
+  "kind": "context",
+  "context": {
+    "mode": "children",
+    "max_sources": 10,
+    "max_tokens": 8000,
+    "complete_paragraphs": true,
+    "max_paragraph_tokens": 2000
+  },
+  "aggregate": {
+    "n": 43.0,
+    "cut_paragraphs": 0.9767,
+    "n_cut_paragraphs": 43.0,
+    "tokens": 5997.8605,
+    "n_tokens": 43.0,
+    "sources": 9.7209,
+    "n_sources": 43.0,
+    "paragraph_recall": 0.5599,
+    "n_paragraph_recall": 32.0,
+    "full_paragraph_recall": 0.5599,
+    "n_full_paragraph_recall": 32.0
+  },
+  "items": [
+    {
+      "id": "esma-qa-investor-protection:q-1.3",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 7994.0,
+        "sources": 7.0,
+        "paragraph_recall": 0.3333333333333333,
+        "full_paragraph_recall": 0.3333333333333333
+      },
+      "sources": [
+        "S1 mifid2-es Art. 27.5; Art. 27.1; Art. 27.3-4; Art. 27.8-9; Art. 27.7; Art. 27.10",
+        "S2 cnmv-faq-mifid2-es P&R 20.1",
+        "S3 dr-2017-565-en Recital 108",
+        "S4 esma-qa-cfds-speculative Q&A 9.1",
+        "S5 mifid2-es Considerando 93",
+        "S6 mifid2-es Art. 89.1-2",
+        "S7 cnmv-faq-mifid2-es P&R 4.2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-1.17",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 4193.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 dr-2017-565-en Art. 65.5-6; Art. 65.1-2; Art. 65.3-4",
+        "S2 ley-6-2023-es Art. 179.1; Art. 179.2-5",
+        "S3 esma-qa-investor-protection Q&A 1.11",
+        "S4 mifid2-es Considerando 96",
+        "S5 cnmv-faq-mifid2-es P&R 11.15",
+        "S6 mifid2-en Art. 24.1-2",
+        "S7 dr-2017-565-en Art. 64.1",
+        "S8 mifid2-es Art. 27.3-4; Art. 27.5; Art. 27.1",
+        "S9 dr-2017-565-en Art. 66.1",
+        "S10 ley-6-2023-es Art. 200.1-5"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-2.1",
+      "metrics": {
+        "cut_paragraphs": 2.0,
+        "tokens": 7936.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 82",
+        "S2 esma-qa-investor-protection Q&A 2.5",
+        "S3 mifid2-es Art. 25.1; Art. 25.2; Art. 25.3; Art. 25.4; Art. 25.4-5; Art. 25.6; Art. 25.8",
+        "S4 mifid2-en Art. 25.4; Art. 25.1-2; Art. 25.3; Art. 25.6; Art. 25.4-5",
+        "S5 cnmv-faq-mifid2-es P&R 19.3",
+        "S6 ley-6-2023-es Art. 204.1; Art. 204.4-6; Art. 204.7-8; Art. 204.2-3",
+        "S7 dr-2017-565-en Recital 87",
+        "S8 mifid2-es Art. 24.4; Art. 24.6-7",
+        "S9 mifid2-es Art. 36.1-2",
+        "S10 mifid2-es Art. 89.1-2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-2.2",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 6705.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.6666666666666666,
+        "full_paragraph_recall": 0.6666666666666666
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 82",
+        "S2 mifid2-en Recital 82",
+        "S3 cnmv-faq-mifid2-es P&R 16.4",
+        "S4 mifid2-es Art. 25.6; Art. 25.2; Art. 25.1; Art. 25.3; Art. 25.8",
+        "S5 mifid2-en Art. 25.1-2; Art. 25.3; Art. 25.4; Art. 25.4-5; Art. 25.6",
+        "S6 cnmv-faq-mifid2-es P&R 16.1",
+        "S7 ley-6-2023-es Art. 204.4-6; Art. 204.1; Art. 204.7-8; Art. 204.2-3",
+        "S8 mifid2-es Art. 24.1-2",
+        "S9 mifid2-es Art. 36.1-2",
+        "S10 mifid2-es Art. 89.1-2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-3.2",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 4838.0,
+        "sources": 10.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 16.7",
+        "S2 mifid2-en Art. 16.6-7; Art. 16.7",
+        "S3 cnmv-faq-mifid2-es P&R 15.1",
+        "S4 ley-6-2023-es Art. 177.1-3",
+        "S5 cnmv-faq-mifid2-es P&R 15.7",
+        "S6 mifid2-en Recital 57",
+        "S7 mifid2-es Considerando 57",
+        "S8 mifid2-es Art. 17.1",
+        "S9 mifid2-es Art. 23.1",
+        "S10 mifid2-es Art. 34.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-3.13",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 4558.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 mifid2-es Art. 16.1-3; Art. 16.3; Art. 16.7",
+        "S2 mifid2-es Art. 1.1-2; Art. 1.4-6; Art. 1.3",
+        "S3 cnmv-faq-mifid2-es P&R 2.1",
+        "S4 esma-product-governance-guidelines ¶2",
+        "S5 mifid2-es Art. 16a",
+        "S6 mifid2-es Art. 17.5; Art. 17.7",
+        "S7 mifid2-es Art. 23.1",
+        "S8 mifid2-es Art. 34.1",
+        "S9 mifid2-es Art. 35.1",
+        "S10 mifid2-es Art. 89.1-2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-4.1",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 6780.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 57",
+        "S2 mifid2-en Recital 57",
+        "S3 esma-suitability-guidelines ¶111-112; ¶109; ¶110",
+        "S4 ley-6-2023-es Art. 177.1-3",
+        "S5 cnmv-faq-mifid2-es P&R 3.3",
+        "S6 mifid2-es Art. 25.1; Art. 25.4; Art. 25.4-5; Art. 25.8",
+        "S7 mifid2-es Art. 16.7; Art. 16.10-11; Art. 16.11-12",
+        "S8 dr-2017-565-en Art. 72.1",
+        "S9 dr-2017-565-en Art. 73",
+        "S10 dr-2017-565-en Art. 74"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-5.2",
+      "metrics": {
+        "cut_paragraphs": 4.0,
+        "tokens": 7832.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 73",
+        "S2 esma-qa-investor-protection Q&A 5.1",
+        "S3 mifid2-es Art. 24.1-2; Art. 24.3; Art. 24.4; Art. 24.6-7; Art. 24.9",
+        "S4 cnmv-faq-mifid2-es P&R 5.3",
+        "S5 mifid2-es Art. 25.6; Art. 25.1; Art. 25.2",
+        "S6 dr-2017-565-en Art. 52.2-3; Art. 52.1; Art. 52.4-5",
+        "S7 dr-2017-565-en Art. 53.1",
+        "S8 mifid2-es Art. 16.1-3",
+        "S9 mifid2-es Art. 2.1",
+        "S10 mifid2-es Art. 23.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-7.4",
+      "metrics": {
+        "cut_paragraphs": 2.0,
+        "tokens": 7939.0,
+        "sources": 7.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 25.4; Art. 25.1; Art. 25.3; Art. 25.4-5; Art. 25.2",
+        "S2 mifid2-en Art. 25.4",
+        "S3 cnmv-faq-mifid2-es P&R 19.3",
+        "S4 mifid2-es Art. 1.1-2",
+        "S5 esma-qa-investor-protection Q&A 10.1",
+        "S6 mifid2-es Art. 24.6-7; Art. 24.9; Art. 24.1-2; Art. 24.12; Art. 24.13-14; Art. 24.10; Art. 24.8; Art. 24.3",
+        "S7 cnmv-faq-mifid2-es P&R 3.2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-7.10",
+      "metrics": {
+        "cut_paragraphs": 4.0,
+        "tokens": 7958.0,
+        "sources": 8.0,
+        "paragraph_recall": 0.75,
+        "full_paragraph_recall": 0.75
+      },
+      "sources": [
+        "S1 dd-2017-593-en Art. 13.6; Art. 13.1a-2; Art. 13.5; Art. 13.7-9; Art. 13.10",
+        "S2 cnmv-faq-mifid2-es P&R 4.2",
+        "S3 mifid2-es Art. 24.13-14; Art. 24.1-2; Art. 24.9; Art. 24.10; Art. 24.6-7; Art. 24.8; Art. 24.3; Art. 24.4",
+        "S4 esma-qa-investor-protection Q&A 7.1",
+        "S5 mifid2-es Considerando 71",
+        "S6 mifid2-es Art. 16.1-3",
+        "S7 mifid2-es Art. 2.1",
+        "S8 cnmv-faq-mifid2-es P&R 5.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-8.5",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 5136.0,
+        "sources": 10.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 dr-2017-565-en Art. 62.1-2",
+        "S2 esma-qa-investor-protection Q&A 8.3",
+        "S3 mifid2-es Considerando 71",
+        "S4 cnmv-faq-mifid2-es P&R 9.1",
+        "S5 dr-2017-565-en Recital 95",
+        "S6 mifid2-en Art. 25.1-2",
+        "S7 esma-qa-investor-protection Q&A 8.4",
+        "S8 dd-2017-593-en Art. 10.1; Art. 10.2; Art. 10.3-4; Art. 10.5; Art. 10.6-8",
+        "S9 esma-qa-investor-protection Q&A 8.1",
+        "S10 ley-6-2023-es Art. 63.6-7; Art. 63.1-2; Art. 63.3-4"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-8.8",
+      "metrics": {
+        "cut_paragraphs": 4.0,
+        "tokens": 7976.0,
+        "sources": 9.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 dr-2017-565-en Art. 62.1-2",
+        "S2 mifid2-es Art. 16.3",
+        "S3 cnmv-faq-mifid2-es P&R 9.3",
+        "S4 mifid2-es Art. 24.11; Art. 24.4; Art. 24.6-7; Art. 24.13-14; Art. 24.1-2; Art. 24.5; Art. 24.9; Art. 24.3; Art. 24.10",
+        "S5 mifid2-en Art. 24.13-14; Art. 24.4; Art. 24.6-7; Art. 24.1-2; Art. 24.5-5a",
+        "S6 cnmv-faq-mifid2-es P&R 9.4",
+        "S7 mifid2-en Art. 25.1-2",
+        "S8 mifid2-es Art. 17.1",
+        "S9 mifid2-es Art. 23.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.14",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 7644.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.4; Art. 24.5; Art. 24.9; Art. 24.11",
+        "S2 cnmv-faq-mifid2-es P&R 11.8",
+        "S3 dr-2017-565-en Recital 78",
+        "S4 esma-qa-investor-protection Q&A 9.11",
+        "S5 mifid2-es Art. 40.a-d",
+        "S6 mifid2-es Art. 25.1",
+        "S7 mifid2-es Art. 16.1-3; Art. 16.3",
+        "S8 mifid2-es Art. 2.1",
+        "S9 mifid2-es Art. 23.1",
+        "S10 mifid2-es Art. 34.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.15",
+      "metrics": {
+        "cut_paragraphs": 2.0,
+        "tokens": 7954.0,
+        "sources": 8.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.4; Art. 24.9; Art. 24.11; Art. 24.6-7; Art. 24.1-2; Art. 24.8",
+        "S2 mifid2-en Art. 24.4; Art. 24.9a; Art. 24.3e-4",
+        "S3 cnmv-faq-mifid2-es P&R 11.8",
+        "S4 dr-2017-565-en Art. 50.8-10; Art. 50.2; Art. 50.3-5; Art. 50.1; Art. 50.6-7",
+        "S5 esma-qa-investor-protection Q&A 9.12",
+        "S6 ley-6-2023-es Art. 202.1-3",
+        "S7 mifid2-es Art. 23.1",
+        "S8 mifid2-es Considerando 84"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.17",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 6864.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 dr-2017-565-en Recital 79",
+        "S2 mifid2-en Art. 24.3e-4; Art. 24.4",
+        "S3 mifid2-es Art. 24.4; Art. 24.11; Art. 24.12",
+        "S4 esma-qa-investor-protection Q&A 9.16",
+        "S5 mifid2-es Art. 79.1; Art. 79.4; Art. 79.7-9; Art. 79.2-3",
+        "S6 cnmv-faq-mifid2-es P&R 18.1",
+        "S7 mifid2-en Art. 25.1-2",
+        "S8 mifid2-en Art. 16.1-2",
+        "S9 mifid2-en Art. 2.1",
+        "S10 mifid2-en Art. 23.1-2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.23",
+      "metrics": {
+        "cut_paragraphs": 4.0,
+        "tokens": 7978.0,
+        "sources": 9.0,
+        "paragraph_recall": 0.6666666666666666,
+        "full_paragraph_recall": 0.6666666666666666
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.4; Art. 24.9; Art. 24.11; Art. 24.6-7; Art. 24.13-14",
+        "S2 mifid2-en Art. 24.4; Art. 24.10-11",
+        "S3 cnmv-faq-mifid2-es P&R 11.8",
+        "S4 dr-2017-565-en Recital 78",
+        "S5 esma-qa-investor-protection Q&A 9.30",
+        "S6 dr-2017-565-en Art. 50.8-10; Art. 50.3-5; Art. 50.2",
+        "S7 mifid2-es Art. 25.6; Art. 25.1; Art. 25.4-5",
+        "S8 mifid2-es Art. 16.1-3",
+        "S9 mifid2-es Art. 23.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.24",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 7430.0,
+        "sources": 10.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.4; Art. 24.6-7; Art. 24.8; Art. 24.9",
+        "S2 mifid2-en Art. 24.3e-4; Art. 24.4",
+        "S3 cnmv-faq-mifid2-es P&R 13.1",
+        "S4 ley-6-2023-es Art. 215.1-3",
+        "S5 esma-qa-investor-protection Q&A 9.31",
+        "S6 dr-2017-565-en Art. 50.8-10; Art. 50.2; Art. 50.3-5",
+        "S7 mifid2-es Art. 25.1",
+        "S8 mifid2-es Art. 16.1-3; Art. 16.3",
+        "S9 mifid2-es Art. 2.1",
+        "S10 mifid2-es Art. 23.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.29",
+      "metrics": {
+        "cut_paragraphs": 2.0,
+        "tokens": 7548.0,
+        "sources": 10.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.9; Art. 24.4; Art. 24.8; Art. 24.10; Art. 24.11; Art. 24.6-7",
+        "S2 esma-qa-investor-protection Q&A 9.30",
+        "S3 dr-2017-565-en Art. 50.8-10; Art. 50.2; Art. 50.6-7; Art. 50.1; Art. 50.3-5",
+        "S4 cnmv-faq-mifid2-es P&R 11.1",
+        "S5 dr-2017-565-en Recital 78",
+        "S6 mifid2-es Art. 25.1",
+        "S7 mifid2-es Art. 16.1-3; Art. 16.3",
+        "S8 mifid2-es Art. 2.1",
+        "S9 mifid2-es Art. 23.1",
+        "S10 mifid2-es Art. 34.2; Art. 34.5"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-11.5",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 4673.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifid2-es Anexo II",
+        "S2 mifid2-en Annex II",
+        "S3 esma-suitability-guidelines ¶60; ¶63-64",
+        "S4 mifid2-es Considerando 135",
+        "S5 cnmv-faq-mifid2-es P&R 9.4",
+        "S6 cnmv-faq-mifid2-es P&R 2.4",
+        "S7 dr-2017-565-en Art. 54.1",
+        "S8 ley-6-2023-es Art. 200.1-5",
+        "S9 ley-6-2023-es Art. 201.1-3",
+        "S10 dr-2017-565-en Art. 48.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-12.1",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 7396.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.25,
+        "full_paragraph_recall": 0.25
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.9",
+        "S2 mifid2-es Considerando 74",
+        "S3 mifid2-en Recital 74",
+        "S4 cnmv-faq-mifid2-es P&R 2.5",
+        "S5 mifid2-es Considerando 75",
+        "S6 mifid2-en Recital 75",
+        "S7 esma-qa-investor-protection Q&A 13.1",
+        "S8 mifid2-es Art. 25.1; Art. 25.2; Art. 25.4; Art. 25.4-5; Art. 25.6",
+        "S9 mifid2-es Art. 16.1-3; Art. 16.3",
+        "S10 mifid2-es Art. 2.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-13.3",
+      "metrics": {
+        "cut_paragraphs": 3.0,
+        "tokens": 7835.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.0,
+        "full_paragraph_recall": 0.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 42.1-2",
+        "S2 mifir-en Art. 46.1-2; Art. 46.3-4; Art. 46.5",
+        "S3 mifid2-es Art. 4.1",
+        "S4 esma-qa-investor-protection Q&A 13.2",
+        "S5 mifid2-es Art. 24.1-2; Art. 24.4; Art. 24.6-7; Art. 24.9",
+        "S6 mifid2-es Art. 39.1-2",
+        "S7 mifir-en Art. 47.1",
+        "S8 mifir-en Art. 49.1",
+        "S9 mifid2-es Art. 89.1-2",
+        "S10 mifid2-es Art. 33.1-2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-14.2",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 3862.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 11.3; Art. 11.4; Art. 11.2",
+        "S2 mifid2-en Art. 11.3",
+        "S3 esma-qa-investor-protection Q&A 14.4",
+        "S4 mifid2-es Art. 79.4; Art. 79.5; Art. 79.5-6",
+        "S5 esma-qa-investor-protection Q&A 14.1",
+        "S6 esma-qa-investor-protection Q&A 14.3",
+        "S7 mifid2-es Art. 13.1; Art. 13.1-3",
+        "S8 mifid2-es Art. 9.1-2",
+        "S9 mifid2-es Art. 10.1",
+        "S10 mifid2-es Art. 70.1"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-15.1",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 6824.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.0,
+        "full_paragraph_recall": 0.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 22",
+        "S2 esma-suitability-guidelines ¶53",
+        "S3 mifid2-es Art. 4.1; Art. 4.2",
+        "S4 cnmv-faq-mifid2-es P&R 15.8",
+        "S5 mifid2-es Art. 94",
+        "S6 mifid2-es Art. 2.1",
+        "S7 mifid2-en Art. 25.1-2",
+        "S8 dr-2017-565-en Art. 55.1-3",
+        "S9 mifid2-es Art. 89.3",
+        "S10 mifid2-es Art. 33.1-2"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-16.1",
+      "metrics": {
+        "cut_paragraphs": 3.0,
+        "tokens": 7805.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 71",
+        "S2 cnmv-faq-mifid2-es P&R 2.4",
+        "S3 dd-2017-593-en Art. 10.1; Art. 10.2; Art. 10.5; Art. 10.3-4; Art. 10.6-8; Art. 10.9-10",
+        "S4 esma-product-governance-guidelines ¶42; ¶45; ¶43-44; ¶46; ¶47; ¶49; ¶48",
+        "S5 mifid2-es Art. 58.1-3; Art. 58.4",
+        "S6 mifid2-es Art. 4.1",
+        "S7 mifid2-es Art. 57.1",
+        "S8 mifid2-es Art. 89.1-2",
+        "S9 cnmv-faq-mifid2-es P&R 2.8",
+        "S10 cnmv-faq-mifid2-es P&R 13.4"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-2.7",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 7172.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 ley-6-2023-es DF 4",
+        "S2 cnmv-faq-mifid2-es P&R 2.1",
+        "S3 mifid2-es Art. 24.6-7; Art. 24.11; Art. 24.9",
+        "S4 cnmv-faq-mifid2-es P&R 2.6",
+        "S5 ley-6-2023-es DF 9",
+        "S6 ley-6-2023-es Art. 7.1-2",
+        "S7 ley-6-2023-es Art. 8.1-2",
+        "S8 ley-6-2023-es Art. 9.1-2",
+        "S9 ley-6-2023-es Art. 1",
+        "S10 ley-6-2023-es Art. 11.1-2"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-3.10",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 3672.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 dd-2017-593-en Art. 11.2; Art. 11.1-2; Art. 11.3-4",
+        "S2 cnmv-faq-mifid2-es P&R 3.9",
+        "S3 ley-6-2023-es Art. 352.2",
+        "S4 cnmv-faq-mifid2-es P&R 3.1",
+        "S5 ley-6-2023-es Art. 216.1; Art. 216.2-4",
+        "S6 mifid2-en Art. 24.8",
+        "S7 dr-2017-565-en Art. 50.1",
+        "S8 ley-6-2023-es Art. 348.1-2",
+        "S9 ley-6-2023-es Art. 355.1-2",
+        "S10 ley-6-2023-es Art. 356.1"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-3.14",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 7138.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.75,
+        "full_paragraph_recall": 0.75
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 75",
+        "S2 mifid2-en Recital 75",
+        "S3 cnmv-faq-mifid2-es P&R 5.4",
+        "S4 mifid2-es Considerando 74",
+        "S5 mifid2-en Recital 74",
+        "S6 cnmv-faq-mifid2-es P&R 3.9",
+        "S7 mifid2-es Art. 24.4; Art. 24.5; Art. 24.6-7; Art. 24.8; Art. 24.9",
+        "S8 mifid2-en Art. 24.8; Art. 24.6-7",
+        "S9 ley-6-2023-es Art. 215.1-3",
+        "S10 mifid2-es Art. 25.6; Art. 25.2; Art. 25.1"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-3.15",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 5373.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 74",
+        "S2 mifid2-en Recital 74",
+        "S3 cnmv-faq-mifid2-es P&R 3.16",
+        "S4 ley-6-2023-es Art. 205.1-2",
+        "S5 esma-suitability-guidelines ¶99-100; ¶101; ¶102-103",
+        "S6 mifid2-es Art. 25.6; Art. 25.2; Art. 25.3",
+        "S7 ley-6-2023-es Art. 211.1-2",
+        "S8 mifid2-en Art. 16.1-2",
+        "S9 dr-2017-565-en Art. 54.1",
+        "S10 mifid2-es Art. 24.8; Art. 24.4; Art. 24.6-7"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-4.6",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 4830.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 93",
+        "S2 cnmv-faq-mifid2-es P&R 4.2",
+        "S3 mifid2-es Considerando 80",
+        "S4 cnmv-faq-mifid2-es P&R 4.1",
+        "S5 mifid2-es Considerando 75",
+        "S6 mifid2-en Recital 75",
+        "S7 mifid2-es Art. 36.1-2",
+        "S8 cnmv-faq-mifid2-es P&R 4.7",
+        "S9 mifid2-es Art. 27.10; Art. 27.8-9; Art. 27.5; Art. 27.1; Art. 27.7; Art. 27.3-4",
+        "S10 esma-suitability-guidelines ¶101; ¶102-103; ¶98"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-6.2",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 2670.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifir-en Recital 23",
+        "S2 cnmv-faq-mifid2-es P&R 6.1",
+        "S3 ley-6-2023-es Art. 200.1-5",
+        "S4 cnmv-faq-mifid2-es P&R 9.4",
+        "S5 ley-6-2023-es Art. 202.1-3",
+        "S6 mifid2-es Considerando 83",
+        "S7 ley-6-2023-es Art. 201.1-3",
+        "S8 dr-2017-565-en Art. 48.1",
+        "S9 ley-6-2023-es Art. 204.4-6",
+        "S10 esma-qa-investor-protection Q&A 9.28"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-8.1",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 4654.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.0,
+        "full_paragraph_recall": 0.0
+      },
+      "sources": [
+        "S1 mifid2-es Considerando 97",
+        "S2 cnmv-faq-mifid2-es P&R 3.16",
+        "S3 ley-6-2023-es Art. 220.1-3",
+        "S4 cnmv-faq-mifid2-es P&R 4.2",
+        "S5 mifid2-en Art. 25.4; Art. 25.4-5",
+        "S6 mifid2-es Art. 25.4; Art. 25.4-5",
+        "S7 ley-6-2023-es Art. 218.1; Art. 218.2-3",
+        "S8 ley-6-2023-es Art. 219.1-3",
+        "S9 ley-6-2023-es Art. 221",
+        "S10 ley-6-2023-es Art. 222.1-2"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-9.7",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 3472.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 11.1; Art. 11.3; Art. 11.4",
+        "S2 mifid2-en Art. 11.3",
+        "S3 cnmv-faq-mifid2-es P&R 3.6",
+        "S4 ley-6-2023-es Art. 107.1-2",
+        "S5 esma-product-governance-guidelines ¶28",
+        "S6 mifid2-es Art. 77.1-2",
+        "S7 mifid2-es Art. 13.1; Art. 13.1-3",
+        "S8 mifid2-es Art. 9.1-2",
+        "S9 mifid2-es Art. 10.1",
+        "S10 ley-6-2023-es Art. 105.1"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-10.1",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 4026.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 dd-2017-593-en Art. 7",
+        "S2 cnmv-faq-mifid2-es P&R 22.1",
+        "S3 mifid2-es Art. 67.1; Art. 67.2-3",
+        "S4 esma-qa-investor-protection Q&A 12.5",
+        "S5 ley-6-2023-es Art. 268.3; Art. 268.1-2",
+        "S6 mifid2-es Art. 29.1-2",
+        "S7 ley-6-2023-es Art. 232.1",
+        "S8 ley-6-2023-es Art. 22.1-2",
+        "S9 ley-6-2023-es Art. 4",
+        "S10 cnmv-faq-mifid2-es P&R 2.6"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-11.12",
+      "metrics": {
+        "cut_paragraphs": 2.0,
+        "tokens": 7856.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.0,
+        "full_paragraph_recall": 0.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.4; Art. 24.6-7; Art. 24.8; Art. 24.9; Art. 24.11",
+        "S2 cnmv-faq-mifid2-es P&R 5.4",
+        "S3 mifid2-es Considerando 74",
+        "S4 mifid2-en Recital 74",
+        "S5 cnmv-faq-mifid2-es P&R 13.1",
+        "S6 dr-2017-565-en Recital 82",
+        "S7 mifid2-es Art. 25.6; Art. 25.2",
+        "S8 mifid2-es Art. 16.1-3",
+        "S9 mifid2-es Art. 2.1",
+        "S10 mifid2-es Art. 23.1"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-11.16",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 6889.0,
+        "sources": 10.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 dr-2017-565-en Art. 50.8-10; Art. 50.2; Art. 50.3-5",
+        "S2 cnmv-faq-mifid2-es P&R 11.15",
+        "S3 mifid2-es Art. 24.4; Art. 24.9; Art. 24.10",
+        "S4 esma-qa-investor-protection Q&A 9.2",
+        "S5 dr-2017-565-en Recital 80",
+        "S6 ley-6-2023-es Art. 200.1-5",
+        "S7 dr-2017-565-en Annex II",
+        "S8 mifid2-es Art. 25.1",
+        "S9 mifid2-es Art. 16.1-3; Art. 16.3",
+        "S10 mifid2-es Art. 2.1"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-13.2",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 2401.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.5,
+        "full_paragraph_recall": 0.5
+      },
+      "sources": [
+        "S1 dr-2017-565-en Art. 62.1-2",
+        "S2 cnmv-faq-mifid2-es P&R 13.4",
+        "S3 dr-2017-565-en Recital 95",
+        "S4 esma-qa-investor-protection Q&A 8.10",
+        "S5 ley-6-2023-es Art. 220.1-3",
+        "S6 mifid2-en Art. 25.1-2",
+        "S7 ley-6-2023-es Art. 218.1",
+        "S8 ley-6-2023-es Art. 219.1-3",
+        "S9 ley-6-2023-es Art. 221",
+        "S10 ley-6-2023-es Art. 222.1-2"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-14.1",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 7893.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 24.4; Art. 24.9",
+        "S2 mifid2-en Art. 24.3e-4; Art. 24.4",
+        "S3 cnmv-faq-mifid2-es P&R 11.15",
+        "S4 dr-2017-565-en Recital 78",
+        "S5 cnmv-faq-mifid2-es P&R 11.13",
+        "S6 dr-2017-565-en Annex II",
+        "S7 mifid2-es Art. 25.1",
+        "S8 mifid2-es Art. 16.7",
+        "S9 mifid2-es Art. 2.1",
+        "S10 mifid2-es Art. 23.1"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-15.3",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 4440.0,
+        "sources": 10.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 16.7",
+        "S2 mifid2-en Art. 16.7; Art. 16.6-7",
+        "S3 cnmv-faq-mifid2-es P&R 15.1",
+        "S4 dr-2017-565-en Art. 76.4-6; Art. 76.1; Art. 76.2-3; Art. 76.7-8; Art. 76.9-11",
+        "S5 cnmv-faq-mifid2-es P&R 15.7",
+        "S6 ley-6-2023-es Art. 177.1-3",
+        "S7 mifid2-es Art. 17.1",
+        "S8 mifid2-es Art. 23.1",
+        "S9 mifid2-es Art. 34.1",
+        "S10 mifid2-es Art. 35.1"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-16.2",
+      "metrics": {
+        "cut_paragraphs": 1.0,
+        "tokens": 2649.0,
+        "sources": 10.0,
+        "paragraph_recall": 1.0,
+        "full_paragraph_recall": 1.0
+      },
+      "sources": [
+        "S1 dr-2017-565-en Art. 56.1; Art. 56.2",
+        "S2 ley-6-2023-es Art. 242.1-2; Art. 242.3",
+        "S3 cnmv-faq-mifid2-es P&R 15.8",
+        "S4 mifid2-es Art. 51.3",
+        "S5 mifid2-en Art. 51.3-4",
+        "S6 cnmv-faq-mifid2-es P&R 3.3",
+        "S7 mifid2-en Art. 25.1-2",
+        "S8 ley-6-2023-es Art. 234.1-2",
+        "S9 ley-6-2023-es Art. 232.1",
+        "S10 ley-6-2023-es Art. 18.1-2"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-17.2",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 5568.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.0,
+        "full_paragraph_recall": 0.0
+      },
+      "sources": [
+        "S1 ley-6-2023-es DF 4",
+        "S2 cnmv-faq-mifid2-es P&R 3.11",
+        "S3 ley-6-2023-es Art. 356.1; Art. 356.2",
+        "S4 cnmv-faq-mifid2-es P&R 17.1",
+        "S5 ley-6-2023-es Art. 355.1-2",
+        "S6 ley-6-2023-es Art. 7.1-2",
+        "S7 ley-6-2023-es Art. 8.1-2",
+        "S8 ley-6-2023-es Art. 9.1-2",
+        "S9 ley-6-2023-es Art. 1",
+        "S10 ley-6-2023-es Art. 11.1-2"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-19.1",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 5275.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.0,
+        "full_paragraph_recall": 0.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 16.7; Art. 16.10-11; Art. 16.11-12",
+        "S2 cnmv-faq-mifid2-es P&R 19.3",
+        "S3 mifid2-es Anexo II",
+        "S4 cnmv-faq-mifid2-es P&R 13.1",
+        "S5 mifid2-es Considerando 104",
+        "S6 mifid2-es Art. 17.1",
+        "S7 mifid2-es Art. 23.1",
+        "S8 mifid2-es Art. 34.1",
+        "S9 mifid2-es Art. 35.1",
+        "S10 mifid2-es Art. 89.1-2"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-21.9",
+      "metrics": {
+        "cut_paragraphs": 2.0,
+        "tokens": 2508.0,
+        "sources": 10.0,
+        "paragraph_recall": 0.0,
+        "full_paragraph_recall": 0.0
+      },
+      "sources": [
+        "S1 dr-2017-565-en Recital 42",
+        "S2 cnmv-faq-mifid2-es P&R 21.3",
+        "S3 ley-6-2023-es Art. 234.3",
+        "S4 cnmv-faq-mifid2-es P&R 21.4",
+        "S5 dr-2017-565-en Art. 17",
+        "S6 ley-6-2023-es Art. 19.1-2",
+        "S7 ley-6-2023-es Art. 241.1",
+        "S8 ley-6-2023-es Art. 232.1",
+        "S9 ley-6-2023-es Art. 77.1",
+        "S10 mifir-en Art. 40.1-2"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-23.1",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 5764.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 mifid2-es Art. 29.1-2; Art. 29.4-6",
+        "S2 cnmv-faq-mifid2-es P&R 2.1",
+        "S3 mifid2-es Art. 70.2",
+        "S4 cnmv-faq-mifid2-es P&R 3.2",
+        "S5 ley-6-2023-es DF 4",
+        "S6 mifid2-es Art. 16.1-3; Art. 16.3",
+        "S7 dd-2017-593-en Recital 16",
+        "S8 dd-2017-593-en Art. 10.1",
+        "S9 mifid2-es Art. 69.1-2; Art. 69.2",
+        "S10 mifid2-es Art. 8.a-e"
+      ]
+    },
+    {
+      "id": "ask-1",
+      "metrics": {
+        "cut_paragraphs": 0.0,
+        "tokens": 7587.0,
+        "sources": 10.0
+      },
+      "sources": [
+        "S1 ley-6-2023-es Art. 222.1-2",
+        "S2 cnmv-faq-mifid2-es P&R 16.3",
+        "S3 dr-2017-565-en Recital 101",
+        "S4 esma-qa-investor-protection Q&A 2.6",
+        "S5 mifid2-es Art. 27.1; Art. 27.8-9; Art. 27.3-4; Art. 27.5; Art. 27.10; Art. 27.7",
+        "S6 mifid2-en Art. 27.1",
+        "S7 mifid2-es Art. 25.1; Art. 25.3; Art. 25.4; Art. 25.4-5; Art. 25.6; Art. 25.8",
+        "S8 dr-2017-565-en Recital 87",
+        "S9 mifid2-es Art. 89.1-2",
+        "S10 esma-qa-cfds-speculative Q&A 9.2"
+      ]
+    }
+  ]
+}

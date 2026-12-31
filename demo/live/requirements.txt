@@ -1,0 +1,9 @@
+# Gradio comes from `sdk_version` in README.md, and `spaces` from the ZeroGPU image.
+torch==2.13.0        # latest version that ZeroGPU documented on 2026-12-27
+torchvision==0.28.0  # image processor of Gemma, loaded with its tokenizer
+transformers==5.27.1 # the version Gemma was measured with (ADR 0018)
+qdrant-client==1.20.0
+httpx>=0.27
+pydantic>=2.7
+pydantic-settings>=2.3
+pyyaml>=6.0

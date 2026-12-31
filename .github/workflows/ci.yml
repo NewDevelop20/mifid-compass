@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      # `index` brings qdrant-client, transformers and CPU-only torch (pinned to the
+      # pytorch-cpu index in pyproject.toml): mypy and the index tests need them.
+      # The bge-m3 model itself is not downloaded (that test needs MIFID_TEST_BGE=1).
+      # `api` brings FastAPI for the API tests (tests/test_api.py).
+      - run: uv sync --locked --python 3.12 --group dev --extra parsing --extra index --extra api
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest

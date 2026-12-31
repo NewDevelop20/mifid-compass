@@ -1,0 +1,78 @@
+# Phase 6 experiment (ADR 0011): the reference graph only adds EU provisions (level_1,
+# level_2), not the national articles cited by Ley 6/2023 seeds. Everything else = default.
+
+# Retrieval strategy (ADR 0007): layered retrieval and cross-encoder reranking.
+#
+# Defaults = the best combination measured on dev in Phase 4 (ADR 0007 to 0009):
+# hybrid layer_rrf + cited-provision lookup + reference-graph expansion 5x5 with promotion;
+# reranking and the bilingual query off. Dev MRR 0.548, R@10 0.515; test MRR 0.523, R@10 0.449.
+#
+# The generator needs norms to cite and supervisory texts to interpret them; in a single
+# ranking Q&As tend to take every top position. Every layer belongs to exactly one group.
+#
+#   baseline   plain search (retrieval.hybrid)
+#   quota      one search; the first `quota.k` units hold at least `quota.min[g]` of each group
+#   layer_rrf  one search per group, fused with weighted RRF over unit ranks
+strategy: layer_rrf  # ADR 0007
+
+groups:
+  norms: [level_1, level_2, national]
+  supervision: [level_3_guidelines, level_3_qa]
+
+quota:
+  k: 10
+  min: {norms: 6, supervision: 4}
+  candidates: 50  # chunks fetched by the single search (a short group is topped up)
+
+layer_rrf:
+  k_rrf: 60
+  per_group_k: 50  # chunks fetched per group
+  weights: {norms: 1.0, supervision: 1.0}
+
+# Cross-encoder reranking (MIFID_RERANKER_MODEL, default BAAI/bge-reranker-v2-m3, CPU):
+# the top_n first-stage chunks are rescored on "header + body".
+#   after_fusion  rerank the combined list (quota: the quota is re-applied afterwards)
+#   per_layer     rerank each group's top_n before combining
+rerank:
+  enabled: false
+  top_n: 30
+  position: after_fusion
+  max_length: 512
+  batch_size: 8
+
+# Direct lookup of the provisions cited in the query ("Article 62(2) of the MiFID II
+# Delegated Regulation", "artículo 25 de MiFID II"): resolved with the shared extractor
+# and the acts / aliases of acts_config, fetched by unit and placed at the top.
+# Dev (45 items): MRR 0.452 -> 0.547, 5 better / 0 worse; on the 9 questions that cite a
+# provision MRR 0.525 -> 1.000. Enabled: it never hurt and the product must return what
+# the user explicitly asks about.
+citations:
+  enabled: true
+  acts_config: configs/eval.yaml
+  max_chunks_per_unit: 3
+
+# Context expansion with the cross-reference graph (ADR 0009): the units cited by the
+# first `seeds` result units are added right after them, at most `max_added`. Build the
+# graph first: `python -m mifid_compass.retrieval.graph` (data/index/reference_graph.json).
+# Dev: 5x5 with promotion, R@10 0.420 -> 0.515 (10 better / 0 worse, p 0.002), MRR flat.
+expansion:
+  enabled: true
+  graph_path: data/index/reference_graph.json
+  seeds: 5
+  max_added: 5
+  chunks_per_unit: 1
+  insert: after_seeds
+  promote: true  # move a cited unit found lower in the results up next to its seed
+  target_layers: [level_1, level_2]
+
+# Bilingual query: also search the ES<->EN translation of the question (LLM layer,
+# MIFID_LLM_PROVIDER, Ollama by default) and fuse both unit rankings with RRF at act level.
+# Translations are cached in cache_path.
+# Dev, Spanish questions (question_es), default pipeline: MRR 0.556 -> 0.534, R@10 0.467 ->
+# 0.494, neither significant (13/6/26 and 8/6/31), +10 s per query with qwen2.5:7b on CPU:
+# disabled (docs/eval/bilingual-query.md).
+bilingual:
+  enabled: false
+  k_rrf: 60
+  weights: {original: 1.0, translated: 1.0}
+  cache_path: data/cache/translations.json

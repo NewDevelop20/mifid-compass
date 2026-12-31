@@ -1,0 +1,444 @@
+# Regulatory sources indexed by MiFID Compass (v1 scope: investor protection).
+# Raw files are NOT committed: `python -m mifid_compass.ingest.download` fetches them
+# into data/raw/ and records hashes + retrieval dates in data/raw/download.lock.json.
+#
+# url: null  -> source still to be pinned (official URL must be verified by hand).
+# local_path -> file committed under sources/ (EUR-Lex blocks automated downloads, so its
+#               acts are exported to Markdown by hand); the downloader skips these.
+
+sources:
+  # --- Level 1: law -------------------------------------------------------
+  - id: mifid2-en
+    title: Directive 2014/65/EU (MiFID II)
+    regulation: MiFID II
+    layer: level_1
+    format: md
+    language: en
+    parser: eurlex_md
+    local_path: sources/Consolidated-TEXT-32014L0065-EN-06.06.2026.md
+    recitals_from: sources/original/L_2014173EN.01034901.md  # the consolidated text has no recitals
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014L0065-20260606
+    version_date: 2026-06-06
+    notes: Consolidated text CELEX 02014L0065-20260606; recitals from the original OJ text.
+  - id: mifid2-es
+    title: Directiva 2014/65/UE (MiFID II)
+    regulation: MiFID II
+    layer: level_1
+    format: md
+    language: es
+    parser: eurlex_md
+    local_path: sources/TEXTO-consolidado-32014L0065-ES-06.06.2026.md
+    recitals_from: sources/original/L_2014173ES.01034901.md  # the consolidated text has no recitals
+    url: https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02014L0065-20260606
+    version_date: 2026-06-06
+    notes: Consolidated text CELEX 02014L0065-20260606; recitals from the original OJ text.
+  - id: mifir-en
+    title: Regulation (EU) No 600/2014 (MiFIR)
+    regulation: MiFIR
+    layer: level_1
+    format: md
+    language: en
+    parser: eurlex_md
+    local_path: sources/Consolidated-TEXT-32014R0600-EN-23.11.2025.md
+    recitals_from: sources/original/L_2014173EN.01008401.md  # the consolidated text has no recitals
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0600-20251123
+    version_date: 2025-11-23
+    notes: Consolidated text CELEX 02014R0600-20251123; recitals from the original OJ text.
+
+  # --- Level 2: delegated acts ---------------------------------------------
+  - id: dr-2017-565-en
+    title: Commission Delegated Regulation (EU) 2017/565
+    regulation: MiFID II
+    layer: level_2
+    format: md
+    language: en
+    parser: eurlex_md
+    local_path: sources/Consolidated-TEXT-32017R0565-EN-02.08.2022.md
+    recitals_from: sources/original/L_2017087EN.01000101.md  # the consolidated text has no recitals
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02017R0565-20220802
+    version_date: 2022-08-02
+    notes: Consolidated text CELEX 02017R0565-20220802; recitals from the original OJ text.
+  - id: dd-2017-593-en
+    title: Commission Delegated Directive (EU) 2017/593
+    regulation: MiFID II
+    layer: level_2
+    format: md
+    language: en
+    parser: eurlex_md
+    local_path: sources/Consolidated-TEXT-32017L0593-EN-06.06.2026.md
+    recitals_from: sources/original/L_2017087EN.01050001.md  # the consolidated text has no recitals
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02017L0593-20260606
+    version_date: 2026-06-06
+    notes: Consolidated text CELEX 02017L0593-20260606; recitals from the original OJ text.
+
+  # --- Level 3: ESMA guidance and Q&As ----------------------------------------
+  - id: esma-suitability-guidelines
+    title: ESMA Guidelines on certain aspects of the MiFID II suitability requirements
+    regulation: MiFID II
+    layer: level_3_guidelines
+    format: pdf
+    language: en
+    parser: esma_guidelines_pdf
+    url: https://www.esma.europa.eu/sites/default/files/2023-04/ESMA35-43-3172_Guidelines_on_certain_aspects_of_the_MiFID_II_suitability_requirements.pdf
+    version_date: 2023-04-03
+    notes: ESMA35-43-3172, applies from 2023-10-03
+  - id: esma-product-governance-guidelines
+    title: ESMA Guidelines on MiFID II product governance requirements
+    regulation: MiFID II
+    layer: level_3_guidelines
+    format: pdf
+    language: en
+    parser: esma_guidelines_pdf
+    url: https://www.esma.europa.eu/sites/default/files/2023-08/ESMA35-43-3448_Guidelines_on_product_governance.pdf
+    version_date: 2023-08-03
+    notes: ESMA35-43-3448, applies from 2023-10-03
+  - id: esma-qa-investor-protection
+    title: ESMA Q&As on MiFID II and MiFIR investor protection topics
+    regulation: MiFID II
+    layer: level_3_qa
+    format: pdf
+    language: en
+    parser: esma_qa_pdf
+    url: https://www.esma.europa.eu/sites/default/files/library/esma35-43-349_mifid_ii_qas_on_investor_protection_topics.pdf
+    version_date: 2023-12-15
+    notes: >-
+      ESMA35-43-349, frozen on 2023-12-31. Q&As issued from 2024 live only in the ESMA
+      online Q&A tool. Part of this document is held out for evaluation.
+
+  # --- National (Spain) -----------------------------------------------------
+  - id: ley-6-2023-es
+    title: Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión
+    regulation: LMVSI
+    layer: national
+    format: html
+    language: es
+    parser: boe_html
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2023-7053
+  - id: cnmv-faq-mifid2-es
+    title: CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II
+    regulation: MiFID II
+    layer: level_3_qa
+    format: pdf
+    language: es
+    parser: cnmv_qa_pdf
+    url: https://www.cnmv.es/DocPortal/Legislacion/FAQ/FAQ_MiFIDII.pdf
+    version_date: 2026-06-18
+
+  # --- Level 3: ESMA / CESR Q&As exported to Markdown (sources/) --------------
+  # index_scope: core = v1 (MiFID II investor protection); extended = indexed with
+  # `index.build --scope all`; none = parsed only (duplicates, repealed texts).
+  - id: esma-qa-cfds-speculative
+    title: ESMA Q&As on the provision of CFDs and other speculative products to retail investors under MiFID
+    regulation: MiFID II
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma35-36-794_qa_on_cfds_and_other_speculative_products_mifid.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma35-36-794_qa_on_cfds_and_other_speculative_products_mifid.pdf
+  - id: esma-qa-product-intervention
+    title: ESMA technical Q&As on product intervention measures on CFDs and binary options
+    regulation: MiFIR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma35-36-1262_technical_qas_product_intervention.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma35-36-1262_technical_qas_product_intervention.pdf
+    notes: The ESMA temporary measures expired; national measures apply. Kept for interpretation.
+  - id: esma-qa-investor-protection-md
+    title: ESMA Q&As on MiFID II and MiFIR investor protection topics (Markdown copy)
+    regulation: MiFID II
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma35-43-349_mifid_ii_qas_on_investor_protection_topics.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma35-43-349_mifid_ii_qas_on_investor_protection_topics.pdf
+    index_scope: none
+    notes: Duplicate of esma-qa-investor-protection (PDF, verified 151 Q&As).
+  - id: esma-qa-mifir-transparency
+    title: ESMA Q&As on MiFID II and MiFIR transparency topics
+    regulation: MiFIR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-872942901-35_qas_transparency_issues.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-872942901-35_qas_transparency_issues.pdf
+    index_scope: extended
+    notes: "Partially parsed: only questions in the 'Question N' format are split."
+  - id: esma-qa-commodity-derivatives
+    title: ESMA Q&As on MiFID II and MiFIR commodity derivatives topics
+    regulation: MiFID II
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-872942901-36_qas_commodity_derivatives.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-872942901-36_qas_commodity_derivatives.pdf
+    index_scope: extended
+    notes: "No Q&A markers: indexed by section."
+  - id: esma-qa-market-structures
+    title: ESMA Q&As on MiFID II and MiFIR market structures topics
+    regulation: MiFID II
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-872942901-38_qas_markets_structures_issues.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-872942901-38_qas_markets_structures_issues.pdf
+    index_scope: extended
+    notes: "Partially parsed: only questions in the 'Question N' format are split."
+  - id: esma-qa-mifir-data-reporting
+    title: ESMA Q&As on MiFIR data reporting
+    regulation: MiFIR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-1861941480-56_qas_mifir_data_reporting.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-1861941480-56_qas_mifir_data_reporting.pdf
+    index_scope: extended
+  - id: cesr-qa-best-execution-2007
+    title: CESR Q&A on best execution under MiFID (CESR/07-320)
+    regulation: MiFID I
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/07_320.md
+    url: https://www.esma.europa.eu/sites/default/files/library/2015/11/07_320.pdf
+    status: superseded
+    index_scope: extended
+    notes: MiFID I guidance, superseded by MiFID II.
+  - id: cesr-qa-complex-instruments-2009
+    title: CESR Q&A on MiFID complex and non-complex financial instruments (CESR/09-559)
+    regulation: MiFID I
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/09_559.md
+    url: https://www.esma.europa.eu/sites/default/files/library/2015/11/09_559.pdf
+    status: superseded
+    index_scope: extended
+    notes: MiFID I guidance, superseded by MiFID II.
+  - id: esma-qa-mifid-investor-protection-2012
+    title: ESMA Q&A on MiFID investor protection and intermediaries (ESMA/2012/382)
+    regulation: MiFID I
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/2012-382.md
+    url: https://www.esma.europa.eu/sites/default/files/library/2015/11/2012-382.pdf
+    status: superseded
+    index_scope: extended
+    notes: MiFID I guidance, superseded by MiFID II.
+  - id: esma-qa-mmf-definition-2012
+    title: ESMA Q&A on a common definition of European money market funds (ESMA/2012/113)
+    regulation: MMF
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/2012-113.md
+    url: https://www.esma.europa.eu/sites/default/files/library/2015/11/2012-113.pdf
+    status: repealed
+    index_scope: none
+    notes: Repealed as of 12 December 2024 (stated in the document).
+  - id: cesr-faq-cra-2010
+    title: CESR FAQ on the EU regulation on credit rating agencies (CESR/10-521)
+    regulation: CRA
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/10_521.md
+    url: https://www.esma.europa.eu/sites/default/files/library/2015/11/10_521.pdf
+    status: superseded
+    index_scope: extended
+  - id: esma-qa-cra
+    title: ESMA Q&As on the implementation of the CRA Regulation
+    regulation: CRA
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma33-5-87_questions_and_answers_on_the_implementation_of_the_regulation_eu_no_463_2013_on_credit_rating_agencies.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma33-5-87_questions_and_answers_on_the_implementation_of_the_regulation_eu_no_463_2013_on_credit_rating_agencies.pdf
+    index_scope: extended
+  - id: esma-qa-prospectus
+    title: ESMA Q&As on the Prospectus Regulation
+    regulation: Prospectus Regulation
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma31-62-1258_prospectus_regulation_qas.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma31-62-1258_prospectus_regulation_qas.pdf
+    index_scope: extended
+  - id: esma-qa-transparency-directive
+    title: ESMA Q&A on the Transparency Directive
+    regulation: Transparency Directive
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma31-67-127_qa_document_transparency_related_issues.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma31-67-127_qa_document_transparency_related_issues.pdf
+    index_scope: extended
+  - id: esma-qa-apms
+    title: ESMA Q&As on the ESMA guidelines on Alternative Performance Measures
+    regulation: APM Guidelines
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma32-51-370_qas_on_esma_guidelines_on_apms.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma32-51-370_qas_on_esma_guidelines_on_apms.pdf
+    index_scope: extended
+  - id: esma-qa-securitisation
+    title: ESMA Q&As on the Securitisation Regulation
+    regulation: Securitisation Regulation
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma33-128-563_questions_and_answers_on_securitisation.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma33-128-563_questions_and_answers_on_securitisation.pdf
+    index_scope: extended
+  - id: esma-qa-aifmd
+    title: ESMA Q&As on the application of the AIFMD
+    regulation: AIFMD
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma34-32-352_qa_aifmd.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma34-32-352_qa_aifmd.pdf
+    index_scope: extended
+  - id: esma-qa-ucits
+    title: ESMA Q&As on the application of the UCITS Directive
+    regulation: UCITS
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma34-43-392_qa_on_application_of_the_ucits_directive.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma34-43-392_qa_on_application_of_the_ucits_directive.pdf
+    index_scope: extended
+  - id: esma-qa-eusef-euveca
+    title: ESMA Q&A on the application of the EuSEF and EuVECA Regulations
+    regulation: EuSEF/EuVECA
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/ESMA34-36-253_QA_EuSEF-EuVECA.md
+    url: https://www.esma.europa.eu/sites/default/files/library/ESMA34-36-253_QA_EuSEF-EuVECA.pdf
+    index_scope: extended
+  - id: esma-qa-ecspr
+    title: ESMA Q&As on the European crowdfunding service providers Regulation
+    regulation: ECSPR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma35-42-1088_qas_crowdfunding_ecspr.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma35-42-1088_qas_crowdfunding_ecspr.pdf
+    index_scope: extended
+  - id: esma-qa-crowdfunding-aml-2015
+    title: "ESMA Q&A on investment-based crowdfunding: money laundering/terrorist financing"
+    regulation: AML
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma_2015_1005_qa_crowdfunding_money_laundering_and_terrorist_financing.md
+    url: https://www.esma.europa.eu/sites/default/files/library/2015/11/esma_2015_1005_qa_crowdfunding_money_laundering_and_terrorist_financing.pdf
+    status: superseded
+    index_scope: extended
+    notes: "Pre-ECSPR guidance (2015). No Q&A markers: indexed by section."
+  - id: esma-qa-mar
+    title: ESMA Q&As on the Market Abuse Regulation
+    regulation: MAR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-145-111_qa_on_mar.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-145-111_qa_on_mar.pdf
+    index_scope: extended
+  - id: esma-qa-bmr
+    title: ESMA Q&As on the Benchmarks Regulation
+    regulation: BMR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-145-114_qas_on_bmr.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-145-114_qas_on_bmr.pdf
+    index_scope: extended
+  - id: esma-qa-ssr
+    title: ESMA Q&As on the Short Selling Regulation
+    regulation: SSR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-145-408_qa_on_ssr.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-145-408_qa_on_ssr.pdf
+    index_scope: extended
+  - id: esma-qa-emir
+    title: ESMA Q&As on the implementation of EMIR
+    regulation: EMIR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-1861941480-52_qa_on_emir_implementation.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-1861941480-52_qa_on_emir_implementation.pdf
+    index_scope: extended
+  - id: esma-qa-ccp-stress-test-2016
+    title: ESMA Q&A on the EU-wide stress tests for CCPs (2016)
+    regulation: EMIR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/2016-665_qa_ccp_stress_test.md
+    url: https://www.esma.europa.eu/sites/default/files/library/2016-665_qa_ccp_stress_test.pdf
+    index_scope: extended
+    notes: "No Q&A markers: indexed by section."
+  - id: esma-qa-dlt-pilot
+    title: ESMA Q&As on the DLT Pilot Regulation
+    regulation: DLT Pilot Regime
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-460-189_qas_dlt_pilot_regulation.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-460-189_qas_dlt_pilot_regulation.pdf
+    index_scope: extended
+  - id: esma-qa-csdr
+    title: ESMA Q&As on CSDR
+    regulation: CSDR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma70-708036281-2_csdr_qas.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma70-708036281-2_csdr_qas.pdf
+    index_scope: extended
+  - id: esma-qa-sftr
+    title: ESMA Q&As on SFTR data reporting
+    regulation: SFTR
+    layer: level_3_qa
+    format: md
+    language: en
+    parser: esma_qa_md
+    local_path: sources/esma74-362-893_qas_on_sftr_data_reporting.md
+    url: https://www.esma.europa.eu/sites/default/files/library/esma74-362-893_qas_on_sftr_data_reporting.pdf
+    index_scope: extended

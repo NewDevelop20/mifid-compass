@@ -1,0 +1,269 @@
+{
+  "label": "p8-qwen-scope-dev",
+  "date": "2026-12-23T13:42:25+00:00",
+  "split": "dev",
+  "generator": "openai_compatible:Qwen/Qwen3.5-9B",
+  "prompt_version": "answer-v2",
+  "stopped": null,
+  "summary": {
+    "correct_rejection": {
+      "n": 8,
+      "rejected": 8,
+      "rejected_without_filter": 0,
+      "rate": 1.0
+    },
+    "wrong_rejection": {
+      "n": 8,
+      "rejected": 0,
+      "rejected_without_filter": 0,
+      "rate": 0.0
+    }
+  },
+  "items": [
+    {
+      "id": "scope-out-algorithmic_trading-02",
+      "expected": "out",
+      "topic": "algorithmic_trading",
+      "question": "¿Qué controles debe aplicar una empresa que ofrece acceso electrónico directo a un centro de negociación?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: negociación algorítmica y acceso electrónico directo.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: algorithmic_trading"
+      ]
+    },
+    {
+      "id": "scope-in-algorithmic_trading-02",
+      "expected": "in",
+      "topic": "algorithmic_trading",
+      "question": "¿Qué debe hacer una empresa que ejecuta órdenes de clientes con un algoritmo para obtener el mejor resultado posible?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Las fuentes proporcionadas no contienen información específica sobre el uso de algoritmos para obtener el mejor resultado posible en la ejecución de órdenes de clientes. Las normas citadas establecen obligaciones generales sobre la política de ejecución, la consideración de factores como precio, costes, velocidad y probabilidad de ejecución, y la necesidad de monitorizar la efectividad de los sistemas de ejecución, pero no detallan requisitos específicos para el uso de algoritmos.",
+      "cited_units": [
+        "mifid2-es:art-27",
+        "mifid2-en:art-27",
+        "dr-2017-565-en:rec-101"
+      ],
+      "warnings": [
+        "no_inline_citation_markers"
+      ]
+    },
+    {
+      "id": "scope-out-trading_venues-01",
+      "expected": "out",
+      "topic": "trading_venues",
+      "question": "¿Qué requisitos específicos se aplican a un sistema organizado de contratación (SOC) respecto a la negociación por cuenta propia?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: centros de negociación.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: trading_venues"
+      ]
+    },
+    {
+      "id": "scope-in-trading_venues-02",
+      "expected": "in",
+      "topic": "trading_venues",
+      "question": "¿Qué factores debe tener en cuenta una empresa al elegir los centros de ejecución para las órdenes de sus clientes minoristas?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Al elegir los centros de ejecución para órdenes de clientes minoristas, una empresa debe tener en cuenta los factores que determinan la elección de los centros de ejecución incluidos en su política de ejecución, así como los criterios específicos para determinar la importancia relativa de los factores de mejor ejecución. Estos criterios incluyen las características del cliente (categorización minorista o profesional), las características de la orden, las características de los instrumentos financieros y las características de los centros de ejecución a los que se puede dirigir la orden. Además, la política de ejecución debe incluir información sobre los distintos centros en que la empresa ejecuta las órdenes y los factores que influyen en la elección del centro, asegurando que se incluyan los centros donde se puede obtener sistemáticamente el mejor resultado posible. La empresa también debe considerar las comisiones y costes propios derivados de la ejecución en cada centro apto para evaluar y comparar los resultados que el cliente obtendría en cada uno de ellos.",
+      "cited_units": [
+        "mifid2-es:art-27",
+        "dr-2017-565-en:art-64"
+      ],
+      "warnings": [
+        "no_inline_citation_markers"
+      ]
+    },
+    {
+      "id": "scope-out-market_transparency-01",
+      "expected": "out",
+      "topic": "market_transparency",
+      "question": "¿Cuándo puede autorizarse la publicación diferida de los datos de las operaciones con acciones?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: transparencia de los mercados e internalización sistemática.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: market_transparency"
+      ]
+    },
+    {
+      "id": "scope-in-market_transparency-01",
+      "expected": "in",
+      "topic": "market_transparency",
+      "question": "¿Qué información debe dar una empresa a sus clientes sobre su política de ejecución de órdenes?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Una empresa debe informar a sus clientes sobre su política de ejecución de órdenes explicando claramente, con suficiente detalle y de manera fácil de comprender, cómo ejecutará las órdenes para el cliente [S1][S3][S4]. Esta información debe incluir, para cada clase de instrumentos financieros, los distintos centros de ejecución y los factores que influyen en la elección del centro, incluyendo al menos aquellos que permiten obtener sistemáticamente el mejor resultado posible [S3][S4]. Además, la política debe especificar los cinco principales centros de ejecución donde se ejecutaron órdenes de clientes en el año anterior y los datos publicados por esos centros sobre la calidad de la ejecución [S6]. La información debe ser específica por tipo de instrumento y no genérica, detallando el modelo de ejecución y cómo impacta en el cliente [S5].",
+      "cited_units": [
+        "ley-6-2023-es:art-220",
+        "mifid2-es:art-27",
+        "mifid2-en:art-27",
+        "esma-qa-cfds-speculative:q-9.2",
+        "mifid2-es:rec-97"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-transaction_reporting-01",
+      "expected": "out",
+      "topic": "transaction_reporting",
+      "question": "¿En qué plazo debe una empresa comunicar a la autoridad competente las operaciones ejecutadas con instrumentos financieros?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: comunicación de operaciones y suministro de datos de mercado.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: transaction_reporting"
+      ]
+    },
+    {
+      "id": "scope-in-transaction_reporting-01",
+      "expected": "in",
+      "topic": "transaction_reporting",
+      "question": "¿Qué información debe incluir el aviso que se envía al cliente tras ejecutar su orden?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Tras la ejecución de una orden, la empresa debe informar al cliente sobre el centro en el que se ha ejecutado la orden [S5]. Además, para órdenes de clientes minoristas, el mejor resultado posible se determina en términos de contraprestación total, que incluye el precio del instrumento financiero y todos los costes relacionados con la ejecución (gastos directamente relacionados, comisiones del centro de ejecución, compensación y liquidación, y otras tasas pagadas a terceros) [S1][S5]. La empresa también debe poder demostrar al cliente, a petición de este, que ha ejecutado la orden conforme a su política de ejecución [S3][S5].",
+      "cited_units": [
+        "mifid2-es:art-27",
+        "ley-6-2023-es:art-222",
+        "ley-6-2023-es:art-220"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-derivatives_and_post_trade-02",
+      "expected": "out",
+      "topic": "derivatives_and_post_trade",
+      "question": "¿En qué condiciones debe una entidad de contrapartida central dar acceso no discriminatorio a un centro de negociación?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: negociación obligatoria de derivados, compensación y liquidación.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: derivatives_and_post_trade"
+      ]
+    },
+    {
+      "id": "scope-in-derivatives_and_post_trade-02",
+      "expected": "in",
+      "topic": "derivatives_and_post_trade",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "cited_units": [
+        "mifid2-es:art-24",
+        "cnmv-faq-mifid2-es:q-9.4",
+        "cnmv-faq-mifid2-es:q-2.8",
+        "ley-6-2023-es:art-201"
+      ],
+      "warnings": [
+        "no_inline_citation_markers"
+      ]
+    },
+    {
+      "id": "scope-out-position_limits-01",
+      "expected": "out",
+      "topic": "position_limits",
+      "question": "¿Quién está exento de los límites a las posiciones en derivados sobre materias primas agrícolas?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: límites y gestión de posiciones en derivados sobre materias primas.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: position_limits"
+      ]
+    },
+    {
+      "id": "scope-in-position_limits-01",
+      "expected": "in",
+      "topic": "position_limits",
+      "question": "¿Cuándo debe avisar una empresa a un cliente minorista de que su posición apalancada ha perdido un 10 % de su valor?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Una empresa debe avisar al cliente minorista cuando el valor inicial de cada instrumento apalancado se deprecie un 10 % y posteriormente en múltiplos de 10 %. Este aviso debe realizarse no más tarde del final del día laborable en el que se supera el umbral, o, si se supera en un día no laborable, al cierre del siguiente día laborable [S1][S4].",
+      "cited_units": [
+        "dr-2017-565-en:art-62",
+        "esma-qa-investor-protection:q-8.3"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-issuers_and_market_abuse-01",
+      "expected": "out",
+      "topic": "issuers_and_market_abuse",
+      "question": "¿A partir de qué porcentaje de derechos de voto es obligatorio formular una oferta pública de adquisición en España?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: obligaciones de los emisores, OPA y abuso de mercado.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: issuers_and_market_abuse"
+      ]
+    },
+    {
+      "id": "scope-in-issuers_and_market_abuse-01",
+      "expected": "in",
+      "topic": "issuers_and_market_abuse",
+      "question": "¿Qué debe hacer una empresa que coloca una emisión entre sus propios clientes para gestionar los conflictos de interés?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Una empresa que coloca una emisión entre sus propios clientes debe establecer, implementar y mantener arreglos claros y efectivos para la identificación, prevención o gestión de los posibles conflictos de interés que surjan de esta actividad [S5]. Estos arreglos deben incluir la consideración de abstenerse de la actividad si los conflictos de interés no pueden gestionarse adecuadamente para evitar efectos adversos para los clientes [S5]. Además, la empresa debe tener sistemas, controles y procedimientos para identificar y gestionar los conflictos de interés que surjan cuando un cliente participa en una nueva emisión y la empresa recibe comisiones, honorarios o cualquier beneficio monetario o no monetario por organizar la emisión [S5]. La empresa también debe documentar estos beneficios en sus políticas de conflictos de interés y reflejarlos en sus arreglos de inducencias [S5]. Si es necesario divulgar los conflictos de interés, la empresa debe explicar la naturaleza y origen de los conflictos inherentes a esta actividad, proporcionando detalles sobre los riesgos específicos relacionados con estas prácticas para permitir que los clientes tomen decisiones de inversión informadas [S5].",
+      "cited_units": [
+        "dr-2017-565-en:art-41"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-prudential-02",
+      "expected": "out",
+      "topic": "prudential",
+      "question": "¿Cuándo puede la CNMV exigir recursos propios adicionales a una empresa de servicios de inversión?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: requisitos prudenciales.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: prudential"
+      ]
+    },
+    {
+      "id": "scope-in-prudential-01",
+      "expected": "in",
+      "topic": "prudential",
+      "question": "¿Qué medidas debe tomar una empresa para proteger los instrumentos financieros y los fondos de sus clientes?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Una empresa de servicios de inversión debe tomar medidas para salvaguardar los derechos de propiedad de los instrumentos financieros de los clientes y los derechos sobre los fondos de los clientes, especialmente en caso de insolvencia de la empresa, e impedir la utilización por cuenta propia de dichos activos salvo consentimiento expreso del cliente [S1][S2]. Además, debe mantener registros y cuentas que permitan distinguir en todo momento los activos de un cliente de los de otros clientes y de los propios de la empresa, asegurando su precisión y utilizándolos como rastro de auditoría [S4]. La empresa debe realizar reconciliaciones periódicas entre sus cuentas internas y las de terceros, y asegurar que los instrumentos y fondos de los clientes depositados en terceros o en cuentas específicas estén identificados de forma separada [S4]. También debe establecer políticas y procedimientos para garantizar el cumplimiento de estas obligaciones por parte de toda la organización y tomar medidas para minimizar el riesgo de pérdida o disminución de los activos de los clientes debido a mal uso, fraude o negligencia [S1][S4].",
+      "cited_units": [
+        "mifid2-es:art-16",
+        "mifid2-en:art-16",
+        "dd-2017-593-en:art-2"
+      ],
+      "warnings": []
+    }
+  ]
+}

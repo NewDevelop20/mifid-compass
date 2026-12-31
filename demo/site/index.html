@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiFID Compass</title>
+<meta name="claude:search" content="Demo of MiFID Compass, a RAG system on MiFID II investor protection. Pick an example question in Spanish and read the generated answer; each citation opens the passage of the law it rests on, with the quoted words highlighted. Blue header, white page, yellow highlighter.">
+<meta name="description" content="Preguntas sobre la protección del inversor en MiFID II, respondidas con la norma citada.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <h1>MiFID Compass</h1>
+  <p>Responde preguntas sobre la protección del inversor en MiFID II y enlaza cada afirmación con el texto en el que se apoya.</p>
+  <p class="status">Esta demo muestra respuestas ya generadas. Todavía no admite preguntas nuevas.</p>
+</header>
+
+<main>
+  <div class="band tool">
+    <nav aria-label="Preguntas de ejemplo">
+      <h2>Elige una pregunta</h2>
+      <ul id="questions"></ul>
+    </nav>
+    <article id="example" aria-live="polite">
+      <h2 id="question" tabindex="-1">Cargando los ejemplos…</h2>
+      <p id="state"></p>
+      <div id="answer"></div>
+      <p id="note"></p>
+      <p id="meta"></p>
+    </article>
+    <section id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Fuentes citadas</h2>
+      <ol id="source-list"></ol>
+    </section>
+  </div>
+  <noscript><p class="band">Esta página necesita JavaScript para mostrar los ejemplos.</p></noscript>
+
+  <section class="band results" aria-labelledby="results-title">
+    <h2 id="results-title">Todo lo que afirma tiene respaldo, pero no siempre responde como el supervisor</h2>
+    <p>Medido con <span data-m="questions"></span> preguntas que no se usaron para ajustar el sistema. Un segundo modelo, distinto del que responde, hizo de juez.</p>
+    <dl id="metrics"></dl>
+  </section>
+
+  <section class="band how" aria-labelledby="how-title">
+    <h2 id="how-title">Cómo se genera una respuesta</h2>
+    <ol>
+      <li><h3>Busca</h3><p>Combina búsqueda por significado y por palabras en las normas, las directrices y las preguntas y respuestas de los supervisores. Reserva sitio para cada tipo de documento.</p></li>
+      <li><h3>Amplía</h3><p>Sigue las remisiones entre artículos para traer también las normas relacionadas.</p></li>
+      <li><h3>Redacta</h3><p>El modelo solo puede usar los textos encontrados, como máximo diez, y debe citar cuál respalda cada afirmación.</p></li>
+      <li><h3>Comprueba</h3><p>El programa descarta las citas a textos que no existen y rechaza las respuestas que solo se apoyan en normas ajenas a la protección del inversor.</p></li>
+    </ol>
+    <p>Las preguntas se fijaron antes de ver las respuestas y se publican todas, también las que salen mal. <span id="generated"></span></p>
+  </section>
+</main>
+
+<footer class="band">
+  <p><strong>Esto no es asesoramiento jurídico ni de inversión.</strong> Es un proyecto de portfolio de Vicente Navas Moya. Los textos los ha redactado una inteligencia artificial y pueden contener errores.</p>
+  <h2>Fuentes y condiciones de uso</h2>
+  <ul id="notices"></ul>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

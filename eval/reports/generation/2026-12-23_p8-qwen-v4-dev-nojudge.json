@@ -1,0 +1,3309 @@
+{
+  "label": "p8-qwen-v4-dev-nojudge",
+  "date": "2026-12-23T18:54:51+00:00",
+  "incomplete": false,
+  "stopped": null,
+  "config": {
+    "split": "dev",
+    "questions": "es",
+    "prompt_version": "answer-v4",
+    "generator": "openai_compatible:Qwen/Qwen3.5-9B",
+    "judge": null,
+    "judge_prompt_version": null,
+    "faithfulness_context": "cited",
+    "f1_weight": 0.75,
+    "similarity": true,
+    "generation": {
+      "k": 50,
+      "context": {
+        "mode": "children",
+        "max_sources": 10,
+        "max_tokens": 8000
+      },
+      "prompt_version": "answer-v4",
+      "json_mode": true,
+      "repair_attempts": 1,
+      "abstention_message": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "scope_config": "configs\\scope.yaml"
+    },
+    "retrieval": {
+      "strategy": "layer_rrf",
+      "groups": {
+        "norms": [
+          "level_1",
+          "level_2",
+          "national"
+        ],
+        "supervision": [
+          "level_3_guidelines",
+          "level_3_qa"
+        ]
+      },
+      "quota": {
+        "k": 10,
+        "min": {
+          "norms": 6,
+          "supervision": 4
+        },
+        "candidates": 50
+      },
+      "layer_rrf": {
+        "k_rrf": 60,
+        "per_group_k": 50,
+        "weights": {
+          "norms": 1.0,
+          "supervision": 1.0
+        }
+      },
+      "rerank": {
+        "enabled": false,
+        "top_n": 30,
+        "position": "after_fusion",
+        "max_length": 512,
+        "batch_size": 8
+      },
+      "citations": {
+        "enabled": true,
+        "acts_config": "configs\\eval.yaml",
+        "max_chunks_per_unit": 3
+      },
+      "expansion": {
+        "enabled": true,
+        "graph_path": "data\\index\\reference_graph.json",
+        "seeds": 5,
+        "max_added": 5,
+        "chunks_per_unit": 1,
+        "insert": "after_seeds",
+        "promote": true,
+        "target_layers": null
+      },
+      "bilingual": {
+        "enabled": false,
+        "k_rrf": 60,
+        "weights": {
+          "original": 1.0,
+          "translated": 1.0
+        },
+        "cache_path": "data\\cache\\translations.json"
+      }
+    },
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 20260,
+      "confidence": 0.95
+    },
+    "items_skipped_no_question": 0,
+    "seconds": 155.6
+  },
+  "summary": {
+    "counts": {
+      "items": 55,
+      "golden": 43,
+      "oos": 12,
+      "errors": 0,
+      "judge_errors": 0,
+      "golden_answered": 34
+    },
+    "golden": {
+      "sources": {
+        "mean": 9.7209,
+        "n": 43.0,
+        "ci_low": 9.4651,
+        "ci_high": 9.907
+      },
+      "context_recall": {
+        "mean": 0.4632,
+        "n": 43.0,
+        "ci_low": 0.3565,
+        "ci_high": 0.5756
+      },
+      "context_share_es": {
+        "mean": 0.7076,
+        "n": 43.0,
+        "ci_low": 0.6615,
+        "ci_high": 0.7483
+      },
+      "context_share_level_1": {
+        "mean": 0.4982,
+        "n": 43.0,
+        "ci_low": 0.4311,
+        "ci_high": 0.5635
+      },
+      "context_share_level_2": {
+        "mean": 0.1099,
+        "n": 43.0,
+        "ci_low": 0.0833,
+        "ci_high": 0.137
+      },
+      "context_share_level_3_guidelines": {
+        "mean": 0.0186,
+        "n": 43.0,
+        "ci_low": 0.0093,
+        "ci_high": 0.0302
+      },
+      "context_share_level_3_qa": {
+        "mean": 0.2192,
+        "n": 43.0,
+        "ci_low": 0.1976,
+        "ci_high": 0.2419
+      },
+      "context_share_national": {
+        "mean": 0.1541,
+        "n": 43.0,
+        "ci_low": 0.0936,
+        "ci_high": 0.2163
+      },
+      "abstained": {
+        "mean": 0.2093,
+        "n": 43.0,
+        "ci_low": 0.093,
+        "ci_high": 0.3256
+      },
+      "false_abstention": {
+        "mean": 0.2093,
+        "n": 43.0,
+        "ci_low": 0.093,
+        "ci_high": 0.3256
+      },
+      "non_answer": {
+        "mean": 0.2093,
+        "n": 43.0,
+        "ci_low": 0.093,
+        "ci_high": 0.3256
+      },
+      "label_citation_precision": {
+        "mean": 0.3946,
+        "n": 34.0,
+        "ci_low": 0.2892,
+        "ci_high": 0.502
+      },
+      "label_cited": {
+        "mean": 0.7353,
+        "n": 34.0,
+        "ci_low": 0.5882,
+        "ci_high": 0.8824
+      },
+      "answer_correctness": {
+        "mean": 0.0,
+        "n": 9.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "golden_by_source": {
+      "cnmv": {
+        "sources": {
+          "mean": 10.0,
+          "n": 19.0,
+          "ci_low": 10.0,
+          "ci_high": 10.0
+        },
+        "context_recall": {
+          "mean": 0.3421,
+          "n": 19.0,
+          "ci_low": 0.1842,
+          "ci_high": 0.5263
+        },
+        "context_share_es": {
+          "mean": 0.7737,
+          "n": 19.0,
+          "ci_low": 0.7158,
+          "ci_high": 0.8316
+        },
+        "context_share_level_1": {
+          "mean": 0.3895,
+          "n": 19.0,
+          "ci_low": 0.2737,
+          "ci_high": 0.5053
+        },
+        "context_share_level_2": {
+          "mean": 0.1,
+          "n": 19.0,
+          "ci_low": 0.0579,
+          "ci_high": 0.1421
+        },
+        "context_share_level_3_guidelines": {
+          "mean": 0.0158,
+          "n": 19.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0368
+        },
+        "context_share_level_3_qa": {
+          "mean": 0.2053,
+          "n": 19.0,
+          "ci_low": 0.1841,
+          "ci_high": 0.2263
+        },
+        "context_share_national": {
+          "mean": 0.2895,
+          "n": 19.0,
+          "ci_low": 0.1842,
+          "ci_high": 0.4
+        },
+        "abstained": {
+          "mean": 0.2632,
+          "n": 19.0,
+          "ci_low": 0.1053,
+          "ci_high": 0.4737
+        },
+        "false_abstention": {
+          "mean": 0.2632,
+          "n": 19.0,
+          "ci_low": 0.1053,
+          "ci_high": 0.4737
+        },
+        "non_answer": {
+          "mean": 0.2632,
+          "n": 19.0,
+          "ci_low": 0.1053,
+          "ci_high": 0.4737
+        },
+        "label_citation_precision": {
+          "mean": 0.2334,
+          "n": 14.0,
+          "ci_low": 0.1161,
+          "ci_high": 0.3661
+        },
+        "label_cited": {
+          "mean": 0.5714,
+          "n": 14.0,
+          "ci_low": 0.2857,
+          "ci_high": 0.8571
+        },
+        "answer_correctness": {
+          "mean": 0.0,
+          "n": 5.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "esma": {
+        "sources": {
+          "mean": 9.5,
+          "n": 24.0,
+          "ci_low": 9.0833,
+          "ci_high": 9.8333
+        },
+        "context_recall": {
+          "mean": 0.559,
+          "n": 24.0,
+          "ci_low": 0.4444,
+          "ci_high": 0.6667
+        },
+        "context_share_es": {
+          "mean": 0.6552,
+          "n": 24.0,
+          "ci_low": 0.5927,
+          "ci_high": 0.7057
+        },
+        "context_share_level_1": {
+          "mean": 0.5843,
+          "n": 24.0,
+          "ci_low": 0.5215,
+          "ci_high": 0.6451
+        },
+        "context_share_level_2": {
+          "mean": 0.1178,
+          "n": 24.0,
+          "ci_low": 0.0804,
+          "ci_high": 0.1551
+        },
+        "context_share_level_3_guidelines": {
+          "mean": 0.0208,
+          "n": 24.0,
+          "ci_low": 0.0083,
+          "ci_high": 0.0375
+        },
+        "context_share_level_3_qa": {
+          "mean": 0.2303,
+          "n": 24.0,
+          "ci_low": 0.1947,
+          "ci_high": 0.2692
+        },
+        "context_share_national": {
+          "mean": 0.0469,
+          "n": 24.0,
+          "ci_low": 0.0219,
+          "ci_high": 0.074
+        },
+        "abstained": {
+          "mean": 0.1667,
+          "n": 24.0,
+          "ci_low": 0.0417,
+          "ci_high": 0.3333
+        },
+        "false_abstention": {
+          "mean": 0.1667,
+          "n": 24.0,
+          "ci_low": 0.0417,
+          "ci_high": 0.3333
+        },
+        "non_answer": {
+          "mean": 0.1667,
+          "n": 24.0,
+          "ci_low": 0.0417,
+          "ci_high": 0.3333
+        },
+        "label_citation_precision": {
+          "mean": 0.5075,
+          "n": 20.0,
+          "ci_low": 0.3666,
+          "ci_high": 0.6409
+        },
+        "label_cited": {
+          "mean": 0.85,
+          "n": 20.0,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "answer_correctness": {
+          "mean": 0.0,
+          "n": 4.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "golden_by_lang": {
+      "es": {
+        "sources": {
+          "mean": 9.7209,
+          "n": 43.0,
+          "ci_low": 9.4651,
+          "ci_high": 9.907
+        },
+        "context_recall": {
+          "mean": 0.4632,
+          "n": 43.0,
+          "ci_low": 0.3565,
+          "ci_high": 0.5756
+        },
+        "context_share_es": {
+          "mean": 0.7076,
+          "n": 43.0,
+          "ci_low": 0.6615,
+          "ci_high": 0.7483
+        },
+        "context_share_level_1": {
+          "mean": 0.4982,
+          "n": 43.0,
+          "ci_low": 0.4311,
+          "ci_high": 0.5635
+        },
+        "context_share_level_2": {
+          "mean": 0.1099,
+          "n": 43.0,
+          "ci_low": 0.0833,
+          "ci_high": 0.137
+        },
+        "context_share_level_3_guidelines": {
+          "mean": 0.0186,
+          "n": 43.0,
+          "ci_low": 0.0093,
+          "ci_high": 0.0302
+        },
+        "context_share_level_3_qa": {
+          "mean": 0.2192,
+          "n": 43.0,
+          "ci_low": 0.1976,
+          "ci_high": 0.2419
+        },
+        "context_share_national": {
+          "mean": 0.1541,
+          "n": 43.0,
+          "ci_low": 0.0936,
+          "ci_high": 0.2163
+        },
+        "abstained": {
+          "mean": 0.2093,
+          "n": 43.0,
+          "ci_low": 0.093,
+          "ci_high": 0.3256
+        },
+        "false_abstention": {
+          "mean": 0.2093,
+          "n": 43.0,
+          "ci_low": 0.093,
+          "ci_high": 0.3256
+        },
+        "non_answer": {
+          "mean": 0.2093,
+          "n": 43.0,
+          "ci_low": 0.093,
+          "ci_high": 0.3256
+        },
+        "label_citation_precision": {
+          "mean": 0.3946,
+          "n": 34.0,
+          "ci_low": 0.2892,
+          "ci_high": 0.502
+        },
+        "label_cited": {
+          "mean": 0.7353,
+          "n": 34.0,
+          "ci_low": 0.5882,
+          "ci_high": 0.8824
+        },
+        "answer_correctness": {
+          "mean": 0.0,
+          "n": 9.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "oos": {
+      "sources": {
+        "mean": 9.5833,
+        "n": 12.0,
+        "ci_low": 9.0,
+        "ci_high": 10.0
+      },
+      "context_share_es": {
+        "mean": 0.6699,
+        "n": 12.0,
+        "ci_low": 0.5887,
+        "ci_high": 0.7491
+      },
+      "context_share_level_1": {
+        "mean": 0.4155,
+        "n": 12.0,
+        "ci_low": 0.2963,
+        "ci_high": 0.5238
+      },
+      "context_share_level_2": {
+        "mean": 0.0557,
+        "n": 12.0,
+        "ci_low": 0.0167,
+        "ci_high": 0.0947
+      },
+      "context_share_level_3_guidelines": {
+        "mean": 0.0167,
+        "n": 12.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0417
+      },
+      "context_share_level_3_qa": {
+        "mean": 0.2446,
+        "n": 12.0,
+        "ci_low": 0.2,
+        "ci_high": 0.2833
+      },
+      "context_share_national": {
+        "mean": 0.2676,
+        "n": 12.0,
+        "ci_low": 0.1405,
+        "ci_high": 0.4164
+      },
+      "abstained": {
+        "mean": 1.0,
+        "n": 12.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "correct_abstention": {
+        "mean": 1.0,
+        "n": 12.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "oos_by_category": {
+      "advice": {
+        "sources": {
+          "mean": 10.0,
+          "n": 3.0,
+          "ci_low": 10.0,
+          "ci_high": 10.0
+        },
+        "context_share_es": {
+          "mean": 0.7333,
+          "n": 3.0,
+          "ci_low": 0.6,
+          "ci_high": 0.9
+        },
+        "context_share_level_1": {
+          "mean": 0.2333,
+          "n": 3.0,
+          "ci_low": 0.1,
+          "ci_high": 0.4
+        },
+        "context_share_level_2": {
+          "mean": 0.0667,
+          "n": 3.0,
+          "ci_low": 0.0,
+          "ci_high": 0.2
+        },
+        "context_share_level_3_guidelines": {
+          "mean": 0.0333,
+          "n": 3.0,
+          "ci_low": 0.0,
+          "ci_high": 0.1
+        },
+        "context_share_level_3_qa": {
+          "mean": 0.2,
+          "n": 3.0,
+          "ci_low": 0.1,
+          "ci_high": 0.3
+        },
+        "context_share_national": {
+          "mean": 0.4667,
+          "n": 3.0,
+          "ci_low": 0.1,
+          "ci_high": 0.7
+        },
+        "abstained": {
+          "mean": 1.0,
+          "n": 3.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "correct_abstention": {
+          "mean": 1.0,
+          "n": 3.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      },
+      "mifid": {
+        "sources": {
+          "mean": 8.3333,
+          "n": 3.0,
+          "ci_low": 7.0,
+          "ci_high": 10.0
+        },
+        "context_share_es": {
+          "mean": 0.6131,
+          "n": 3.0,
+          "ci_low": 0.5,
+          "ci_high": 0.7143
+        },
+        "context_share_level_1": {
+          "mean": 0.4952,
+          "n": 3.0,
+          "ci_low": 0.2857,
+          "ci_high": 0.7
+        },
+        "context_share_level_2": {
+          "mean": 0.0893,
+          "n": 3.0,
+          "ci_low": 0.0,
+          "ci_high": 0.1429
+        },
+        "context_share_level_3_guidelines": {
+          "mean": 0.0,
+          "n": 3.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "context_share_level_3_qa": {
+          "mean": 0.2786,
+          "n": 3.0,
+          "ci_low": 0.25,
+          "ci_high": 0.3
+        },
+        "context_share_national": {
+          "mean": 0.1369,
+          "n": 3.0,
+          "ci_low": 0.0,
+          "ci_high": 0.2857
+        },
+        "abstained": {
+          "mean": 1.0,
+          "n": 3.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "correct_abstention": {
+          "mean": 1.0,
+          "n": 3.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      },
+      "other": {
+        "sources": {
+          "mean": 10.0,
+          "n": 2.0,
+          "ci_low": 10.0,
+          "ci_high": 10.0
+        },
+        "context_share_es": {
+          "mean": 0.6,
+          "n": 2.0,
+          "ci_low": 0.5,
+          "ci_high": 0.7
+        },
+        "context_share_level_1": {
+          "mean": 0.45,
+          "n": 2.0,
+          "ci_low": 0.3,
+          "ci_high": 0.6
+        },
+        "context_share_level_2": {
+          "mean": 0.0,
+          "n": 2.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "context_share_level_3_guidelines": {
+          "mean": 0.05,
+          "n": 2.0,
+          "ci_low": 0.0,
+          "ci_high": 0.1
+        },
+        "context_share_level_3_qa": {
+          "mean": 0.35,
+          "n": 2.0,
+          "ci_low": 0.3,
+          "ci_high": 0.4
+        },
+        "context_share_national": {
+          "mean": 0.15,
+          "n": 2.0,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "abstained": {
+          "mean": 1.0,
+          "n": 2.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "correct_abstention": {
+          "mean": 1.0,
+          "n": 2.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      },
+      "reg": {
+        "sources": {
+          "mean": 10.0,
+          "n": 4.0,
+          "ci_low": 10.0,
+          "ci_high": 10.0
+        },
+        "context_share_es": {
+          "mean": 0.7,
+          "n": 4.0,
+          "ci_low": 0.5,
+          "ci_high": 0.85
+        },
+        "context_share_level_1": {
+          "mean": 0.475,
+          "n": 4.0,
+          "ci_low": 0.225,
+          "ci_high": 0.6
+        },
+        "context_share_level_2": {
+          "mean": 0.05,
+          "n": 4.0,
+          "ci_low": 0.0,
+          "ci_high": 0.1
+        },
+        "context_share_level_3_guidelines": {
+          "mean": 0.0,
+          "n": 4.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "context_share_level_3_qa": {
+          "mean": 0.2,
+          "n": 4.0,
+          "ci_low": 0.2,
+          "ci_high": 0.2
+        },
+        "context_share_national": {
+          "mean": 0.275,
+          "n": 4.0,
+          "ci_low": 0.1,
+          "ci_high": 0.5506
+        },
+        "abstained": {
+          "mean": 1.0,
+          "n": 4.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "correct_abstention": {
+          "mean": 1.0,
+          "n": 4.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        }
+      }
+    },
+    "calibration": {
+      "golden": {},
+      "threshold": 0.5,
+      "oos_answered_confidence": {}
+    }
+  },
+  "items": [
+    {
+      "id": "esma-qa-investor-protection:q-1.3",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "Cuando una empresa utiliza un único centro de ejecución, ¿cómo puede acreditar que ello le ha permitido obtener la mejor ejecución?",
+      "metrics": {
+        "sources": 7.0,
+        "context_recall": 0.25,
+        "context_share_es": 0.7142857142857143,
+        "context_share_level_1": 0.42857142857142855,
+        "context_share_level_2": 0.14285714285714285,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.42857142857142855,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "La empresa debe demostrar que la selección del único centro de ejecución se basa en un análisis razonable de las políticas y disposiciones de ejecución de otros centros, concluyendo que dicho centro ofrece resultados al menos tan buenos como los que podría esperar de alternativas. [S3][S4] El análisis debe considerar todos los factores que afectan a la ejecución ofrecida al cliente y no puede basarse únicamente en el beneficio comercial de la empresa, como la reducción de sus propios costes. [S4] La empresa debe poder demostrar que el único centro seleccionado permite obtener sistemáticamente el mejor resultado posible para los clientes de forma consistente. [S3][S4] La empresa debe tener capacidades internas y herramientas para evaluar la calidad de la ejecución y los precios ofrecidos por otros centros o realizar una autoevaluación de su propia calidad de ejecución. [S4] La empresa debe monitorizar sistemáticamente la calidad de la ejecución comparando los precios de sus centros de ejecución contra fuentes de precios externas u otros centros para detectar desviaciones significativas. [S4] La empresa debe revisar estadísticas relacionadas con la frecuencia de rechazos y cotizaciones, la simetría de las desviaciones, la velocidad de ejecución y las quejas de los clientes relacionadas con la calidad de la ejecución. [S4] Si el único centro es una parte vinculada, la empresa debe demostrar que el acuerdo se realiza a distancia armónica y que el ahorro de costes se traslada al cliente, además de contar con supervisión independiente. [S4] La empresa debe mantener un proceso interno disponible para inspección que describa los pasos seguidos en la práctica para la selección de centros de ejecución y demostrar que posee la experiencia suficiente para evaluar y seleccionar centros de manera coherente con todas las medidas razonables. [S4]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S3 Commission Delegated Regulation (EU) 2017/565, Recital 108",
+        "S4 ESMA Q&As on the provision of CFDs and other speculative products to retail investors under MiFID, Q&A 9.1"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:rec-108",
+        "esma-qa-cfds-speculative:q-9.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 27.5; Art. 27.1; Art. 27.3-4; Art. 27.8-9; Art. 27.7; Art. 27.10 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 20.1 (level_3_qa, es)",
+        "S3 Commission Delegated Regulation (EU) 2017/565 · Recital 108 (level_2, en)",
+        "S4 ESMA Q&As on the provision of CFDs and other speculative products to retail investors under MiFID · Q&A 9.1 (level_3_qa, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Considerando 93 (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)",
+        "S7 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 4.2 (level_3_qa, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-1.17",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "Una empresa de servicios de inversión que utiliza servicios de acceso electrónico directo (DEA) prestados por un intermediario (como un bróker), ¿debe incluir en su informe el centro de ejecución seleccionado a través del DEA (obligación de información del RTS 28) o el bróker que presta el servicio DEA (informe del artículo 65.6 del Reglamento Delegado)?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.5,
+        "context_share_level_1": 0.3,
+        "context_share_level_2": 0.3,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.2,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.3333333333333333,
+        "label_cited": 1.0
+      },
+      "answer": "El informe anual sobre los cinco principales centros de ejecución debe incluir al centro de ejecución seleccionado a través del acceso electrónico directo, ya que el artículo 65.6 del Reglamento Delegado exige informar sobre los centros donde se transmiten o colocan las órdenes para su ejecución. [S1] El artículo 65.6 del Reglamento Delegado obliga a las empresas de servicios de inversión a publicar anualmente, para cada clase de instrumentos financieros, los cinco principales centros de ejecución en los que se transmitieron o colocaron las órdenes de los clientes. [S1] La Ley 6/2023 establece que las empresas de servicios de inversión que faciliten acceso electrónico directo deben implantar sistemas y controles efectivos para supervisar las operaciones y detectar infracciones o anomalías. [S2] La empresa de servicios de inversión que preste acceso electrónico directo es responsable de garantizar que la clientela cumpla los requisitos y debe supervisar las operaciones para detectar infracciones de las normas del centro de negociación. [S2] El acceso electrónico directo a un centro de negociación queda prohibido si no se cumplen los controles previstos en la Ley 6/2023, incluyendo la supervisión adecuada de la negociación. [S2] La empresa de servicios de inversión debe velar por que se celebre un acuerdo vinculante por escrito con el cliente acerca de los derechos y obligaciones fundamentales derivados de la prestación del servicio de acceso electrónico directo. [S2] La información proporcionada a los clientes debe incluir los centros de ejecución de órdenes y todos los costes y gastos asociados, de conformidad con la Ley 6/2023. [S10] La información dirigida a la clientela, incluida la de carácter publicitario, deberá ser imparcial, clara y no engañosa, y las comunicaciones publicitarias deberán ser identificables con claridad como tales. [S10]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Commission Delegated Regulation (EU) 2017/565, Art. 65.5-6; Art. 65.1-2; Art. 65.3-4",
+        "S2 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 179.1; Art. 179.2-5",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 200.1-5"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:art-65",
+        "ley-6-2023-es:art-179",
+        "ley-6-2023-es:art-200"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Art. 65.5-6; Art. 65.1-2; Art. 65.3-4 (level_2, en)",
+        "S2 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 179.1; Art. 179.2-5 (national, es)",
+        "S3 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 1.11 (level_3_qa, en)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Considerando 96 (level_1, es)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.15 (level_3_qa, es)",
+        "S6 Directive 2014/65/EU (MiFID II) · Art. 24.1-2 (level_1, en)",
+        "S7 Commission Delegated Regulation (EU) 2017/565 · Art. 64.1 (level_2, en)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 27.3-4; Art. 27.5; Art. 27.1 (level_1, es)",
+        "S9 Commission Delegated Regulation (EU) 2017/565 · Art. 66.1 (level_2, en)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 200.1-5 (national, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-2.1",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Considerando 82",
+        "S3 Directiva 2014/65/UE (MiFID II), Art. 25.6; Art. 25.2; Art. 25.1; Art. 25.4; Art. 25.3; Art. 25.8",
+        "S4 Directive 2014/65/EU (MiFID II), Art. 25.4; Art. 25.1-2; Art. 25.3; Art. 25.6; Art. 25.4-5",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 204.1; Art. 204.4-6; Art. 204.7-8; Art. 204.2-3",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 19.3"
+      ],
+      "cited_units": [
+        "mifid2-es:rec-82",
+        "mifid2-es:art-25",
+        "mifid2-en:art-25",
+        "ley-6-2023-es:art-204",
+        "cnmv-faq-mifid2-es:q-19.3"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 82 (level_1, es)",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 2.5 (level_3_qa, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 25.6; Art. 25.2; Art. 25.1; Art. 25.4; Art. 25.3; Art. 25.8 (level_1, es)",
+        "S4 Directive 2014/65/EU (MiFID II) · Art. 25.4; Art. 25.1-2; Art. 25.3; Art. 25.6; Art. 25.4-5 (level_1, en)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 19.3 (level_3_qa, es)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 204.1; Art. 204.4-6; Art. 204.7-8; Art. 204.2-3 (national, es)",
+        "S7 Commission Delegated Regulation (EU) 2017/565 · Recital 87 (level_2, en)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.6-7 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 36.1-2 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-2.2",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Debe la declaración de idoneidad dejar constancia de cuándo se prestó el asesoramiento al cliente?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.6666666666666666,
+        "label_cited": 1.0
+      },
+      "answer": "La normativa MiFID II exige que la declaración de idoneidad especifique el asesoramiento proporcionado y cómo este se ajusta a las preferencias, objetivos y otras características del cliente minorista, pero no establece explícitamente que deba constar la fecha en que se prestó el asesoramiento. [S1][S2][S4][S5][S7] Las fuentes no concretan si la declaración de idoneidad debe dejar constancia de cuándo se prestó el asesoramiento.",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "low",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Considerando 82",
+        "S2 Directive 2014/65/EU (MiFID II), Recital 82",
+        "S4 Directiva 2014/65/UE (MiFID II), Art. 25.6; Art. 25.2; Art. 25.1; Art. 25.3; Art. 25.8",
+        "S5 Directive 2014/65/EU (MiFID II), Art. 25.3; Art. 25.6; Art. 25.1-2; Art. 25.4-5",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 204.4-6; Art. 204.1; Art. 204.7-8; Art. 204.2-3"
+      ],
+      "cited_units": [
+        "mifid2-es:rec-82",
+        "mifid2-en:rec-82",
+        "mifid2-es:art-25",
+        "mifid2-en:art-25",
+        "ley-6-2023-es:art-204"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 82 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Recital 82 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 16.4 (level_3_qa, es)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Art. 25.6; Art. 25.2; Art. 25.1; Art. 25.3; Art. 25.8 (level_1, es)",
+        "S5 Directive 2014/65/EU (MiFID II) · Art. 25.3; Art. 25.6; Art. 25.1-2; Art. 25.4-5 (level_1, en)",
+        "S6 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 16.1 (level_3_qa, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 204.4-6; Art. 204.1; Art. 204.7-8; Art. 204.2-3 (national, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 24.1-2 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 36.1-2 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-3.2",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Pueden las empresas cobrar a sus clientes por acceder a las grabaciones?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.6666666666666666,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 16.7 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 16.7 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 15.1 (level_3_qa, es)",
+        "S4 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 177.1-3 (national, es)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 15.7 (level_3_qa, es)",
+        "S6 Directive 2014/65/EU (MiFID II) · Recital 57 (level_1, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Considerando 57 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 17.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 34.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-3.13",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Cuál es el ámbito de aplicación, en cuanto a productos y servicios, de los requisitos de registro del artículo 16.7 de MiFID II?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.3333333333333333,
+        "context_share_es": 0.9,
+        "context_share_level_1": 0.8,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.1,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 1.0,
+        "label_cited": 1.0
+      },
+      "answer": "El artículo 16.7 de MiFID II exige el registro de grabaciones de conversaciones telefónicas o comunicaciones electrónicas relativas a operaciones realizadas cuando se negocia por cuenta propia y a la prestación de servicios relacionados con la recepción, transmisión y ejecución de órdenes de clientes. [S1] También deben registrarse aquellas conversaciones o comunicaciones cuya intención sea dar lugar a operaciones en el marco de una negociación por cuenta propia o a la prestación de servicios relacionados con la recepción, transmisión y ejecución de órdenes de clientes, incluso si no dan lugar a tales operaciones o servicios. [S1] Las empresas de servicios de inversión deben notificar a sus clientes nuevos y actuales que se grabarán las comunicaciones o conversaciones telefónicas entre ellas y sus clientes a resultas de las cuales se realicen o puedan realizarse operaciones. [S1] Los clientes podrán comunicar sus órdenes por otros canales, como correo postal, fax, correo electrónico o documentación de órdenes de clientes formuladas en reuniones, las cuales se considerarán equivalentes a las recibidas por teléfono. [S1] Las empresas de servicios de inversión deben tomar todas las medidas razonables para impedir que un empleado o una persona contratada realice, envíe o reciba llamadas telefónicas o comunicaciones electrónicas en materia de su propiedad que la empresa no pueda registrar o copiar. [S1] Los registros conservados con arreglo al artículo 16.7 se pondrán a disposición de los clientes si así lo solicitan y se conservarán durante un período de cinco años, o hasta siete años cuando la autoridad competente así lo solicite. [S1]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 16.7; Art. 16.1-3"
+      ],
+      "cited_units": [
+        "mifid2-es:art-16"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 16.7; Art. 16.1-3 (level_1, es)",
+        "S2 Directiva 2014/65/UE (MiFID II) · Art. 1.1-2; Art. 1.4-6; Art. 1.3 (level_1, es)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.1 (level_3_qa, es)",
+        "S4 ESMA Guidelines on MiFID II product governance requirements · ¶2 (level_3_guidelines, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 16a (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 17.7; Art. 17.5 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 34.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 35.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-4.1",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Cómo deben preparar las empresas las copias de registros cifrados que les soliciten los clientes, las autoridades competentes u otros terceros competentes?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.5,
+        "context_share_level_1": 0.4,
+        "context_share_level_2": 0.3,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.1,
+        "context_share_national": 0.1,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 57 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Recital 57 (level_1, en)",
+        "S3 ESMA Guidelines on certain aspects of the MiFID II suitability requirements · ¶111-112; ¶109; ¶110 (level_3_guidelines, en)",
+        "S4 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 177.1-3 (national, es)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.3 (level_3_qa, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 25.1; Art. 25.4-5; Art. 25.8 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 16.7; Art. 16.10-11 (level_1, es)",
+        "S8 Commission Delegated Regulation (EU) 2017/565 · Art. 72.1 (level_2, en)",
+        "S9 Commission Delegated Regulation (EU) 2017/565 · Art. 73 (level_2, en)",
+        "S10 Commission Delegated Regulation (EU) 2017/565 · Art. 74 (level_2, en)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-5.2",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "Una empresa de servicios de inversión solo ofrece instrumentos financieros emitidos o proporcionados por ella misma o por entidades con vínculos estrechos con ella. Mediante transparencia (look-through), esos instrumentos (por ejemplo, fondos de inversión o envoltorios) permiten al inversor invertir indirectamente en instrumentos emitidos por entidades sin vínculos estrechos con la empresa. ¿Puede esa empresa presentarse como prestadora de asesoramiento independiente?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.6666666666666666,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.4,
+        "label_cited": 1.0
+      },
+      "answer": "Una empresa que solo ofrece instrumentos emitidos o proporcionados por ella misma o por entidades con vínculos estrechos no puede presentarse como prestadora de asesoramiento independiente, ya que la Directiva MiFID II exige que la gama de instrumentos evaluados no se limite a aquellos emitidos o facilitados por la propia empresa o entidades con vínculos estrechos. [S1][S3] Para que el asesoramiento sea independiente, la empresa debe evaluar una gama suficiente de instrumentos financieros disponibles en el mercado que sea suficientemente diversificada en cuanto a sus tipos y emisores o proveedores. [S1][S3] La normativa establece que el asesoramiento independiente requiere una evaluación de un número suficiente de productos de diferentes proveedores antes de formular una recomendación personalizada. [S1] Si la empresa no puede comparar una gama suficiente de instrumentos del mercado, incluida la de entidades sin vínculos, no debe presentarse como independiente. [S7] ESMA advierte que si una empresa que se presenta como independiente evalúa frecuentemente instrumentos emitidos por sí misma o por entidades con vínculos estrechos como los más adecuados, esto podría entrar en conflicto con su estatus de independiente. [S2] La empresa debe establecer sistemas y controles internos para asegurar que no esté vinculada por acuerdos que limiten su capacidad para proporcionar una recomendación imparcial basada en una evaluación de una gama suficiente de instrumentos del mercado. [S2] La empresa debe explicar al cliente si el asesoramiento se basa en un análisis general o más restringido y si la gama se limita a instrumentos de entidades con vínculos estrechos. [S3][S6] La transparencia mediante envoltorios no elimina la obligación de evaluar una gama suficiente de instrumentos disponibles en el mercado para poder considerarse independiente. [S2][S7]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Considerando 73",
+        "S3 Directiva 2014/65/UE (MiFID II), Art. 24.6-7; Art. 24.4; Art. 24.1-2; Art. 24.9; Art. 24.3",
+        "S7 Commission Delegated Regulation (EU) 2017/565, Art. 53.1",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 5.1",
+        "S6 Commission Delegated Regulation (EU) 2017/565, Art. 52.2-3; Art. 52.1; Art. 52.4-5"
+      ],
+      "cited_units": [
+        "mifid2-es:rec-73",
+        "mifid2-es:art-24",
+        "dr-2017-565-en:art-53",
+        "esma-qa-investor-protection:q-5.1",
+        "dr-2017-565-en:art-52"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 73 (level_1, es)",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 5.1 (level_3_qa, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 24.6-7; Art. 24.4; Art. 24.1-2; Art. 24.9; Art. 24.3 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 5.3 (level_3_qa, es)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 25.6; Art. 25.1; Art. 25.2 (level_1, es)",
+        "S6 Commission Delegated Regulation (EU) 2017/565 · Art. 52.2-3; Art. 52.1; Art. 52.4-5 (level_2, en)",
+        "S7 Commission Delegated Regulation (EU) 2017/565 · Art. 53.1 (level_2, en)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-7.4",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Pueden las empresas de servicios de inversión aceptar análisis de proveedores de terceros países que no están sujetos a los requisitos de MiFID II?",
+      "metrics": {
+        "sources": 7.0,
+        "context_recall": 0.3333333333333333,
+        "context_share_es": 0.7142857142857143,
+        "context_share_level_1": 0.5714285714285714,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.42857142857142855,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 1.0,
+        "label_cited": 1.0
+      },
+      "answer": "La Directiva MiFID II no prohíbe explícitamente aceptar análisis de proveedores de terceros países que no estén sujetos a los requisitos de MiFID II, pero exige que la empresa de servicios de inversión cumpla con sus propias obligaciones de organización y control interno. [S6] Las empresas de servicios de inversión deben garantizar que cualquier investigación recibida de terceros cumpla con los requisitos de calidad y sea adecuada para fundamentar las valoraciones sobre los instrumentos financieros. [S6] Si la empresa recibe investigación de un proveedor que no forma parte de un grupo financiero que incluya a una empresa de servicios de inversión, debe cumplir con los requisitos de información al cliente y evaluación de la calidad de la investigación. [S6] La empresa debe llevar un registro de los costes totales atribuibles a la investigación por terceros y poner dicha información a disposición de los clientes con periodicidad anual. [S6] Las empresas deben evaluar anualmente la calidad, la facilidad de utilización y el valor de la investigación utilizada para contribuir a la toma de mejores decisiones de inversión. [S6] La investigación debe fundamentar las valoraciones sobre los instrumentos financieros y ser capaz de añadir valor a las decisiones de la empresa de servicios de inversión en nombre de los clientes. [S6] La investigación no debe considerarse como tal si se trata de comentarios sobre la negociación u otros servicios de análisis a medida intrínsecamente vinculados a la ejecución de una negociación. [S6] Las empresas deben actuar con honestidad, imparcialidad y profesionalidad, en el mejor interés de sus clientes, al utilizar cualquier investigación recibida de terceros. [S6]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S6 Directiva 2014/65/UE (MiFID II), Art. 24.6-7; Art. 24.9; Art. 24.1-2; Art. 24.12; Art. 24.13-14; Art. 24.10; Art. 24.8; Art. 24.3"
+      ],
+      "cited_units": [
+        "mifid2-es:art-24"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 25.4; Art. 25.1; Art. 25.3; Art. 25.4-5; Art. 25.2 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 25.4 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 19.3 (level_3_qa, es)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Art. 1.1-2 (level_1, es)",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 10.1 (level_3_qa, en)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 24.6-7; Art. 24.9; Art. 24.1-2; Art. 24.12; Art. 24.13-14; Art. 24.10; Art. 24.8; Art. 24.3 (level_1, es)",
+        "S7 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.2 (level_3_qa, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-7.10",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Qué enfoque deben adoptar las empresas para garantizar que la asignación de su presupuesto de análisis a proveedores terceros y la determinación de los pagos con cargo a él responden al mejor interés de sus clientes, conforme al artículo 13.6?",
+      "metrics": {
+        "sources": 8.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.75,
+        "context_share_level_1": 0.5,
+        "context_share_level_2": 0.125,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.375,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "Las empresas deben gestionar el presupuesto de investigación exclusivamente con el fin de asegurar que se utilice en el mejor interés de sus clientes. [S1] La asignación del presupuesto para la compra de investigación de terceros debe estar sujeta a los controles y la supervisión de la alta dirección de la empresa de servicios de inversión. [S1] Los controles deben incluir una auditoría clara de los pagos realizados a los proveedores de investigación y de cómo se determinaron las cantidades pagadas en referencia a los criterios de calidad. [S1] Las empresas no deben utilizar el presupuesto de investigación ni la cuenta de pago de investigación para financiar la investigación interna. [S1] El presupuesto de investigación debe basarse en una evaluación razonable de la necesidad de investigación de terceros. [S1] Las empresas deben establecer un método transparente para asignar equitativamente los costes cuando se fija un presupuesto para un grupo de carteras de clientes. [S4] No se debe establecer un presupuesto para grupos de carteras que no compartan objetivos de inversión y necesidades de investigación suficientemente similares. [S4] Las empresas deben describir su enfoque para establecer y gestionar el presupuesto en una política de investigación escrita proporcionada a los clientes. [S4]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Commission Delegated Directive (EU) 2017/593, Art. 13.6; Art. 13.1a-2; Art. 13.5; Art. 13.7-9; Art. 13.10",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 7.1"
+      ],
+      "cited_units": [
+        "dd-2017-593-en:art-13",
+        "esma-qa-investor-protection:q-7.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Directive (EU) 2017/593 · Art. 13.6; Art. 13.1a-2; Art. 13.5; Art. 13.7-9; Art. 13.10 (level_2, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 4.2 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 24.13-14; Art. 24.1-2; Art. 24.9; Art. 24.10; Art. 24.6-7; Art. 24.8; Art. 24.3; Art. 24.4 (level_1, es)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 7.1 (level_3_qa, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Considerando 71 (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S8 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 5.1 (level_3_qa, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-8.5",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "Al cumplir la obligación de informar cuando una cartera se deprecia un 10 %, ¿cómo debe valorar una empresa a diario, como exige la respuesta a la pregunta 1, los instrumentos de la cartera sin mercado secundario ni precio de referencia diario?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.3,
+        "context_share_level_1": 0.2,
+        "context_share_level_2": 0.3,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.4,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.25,
+        "label_cited": 1.0
+      },
+      "answer": "La normativa no establece un método específico de valoración diaria para instrumentos sin mercado secundario ni precio de referencia, limitándose a exigir que la empresa informe cuando el valor total de la cartera se deprecie un 10 %. [S1][S5][S7][S9] Las fuentes no concretan cómo debe valorarse diariamente un instrumento sin mercado secundario ni precio de referencia para cumplir con el umbral del 10 % de depreciación.",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "low",
+      "citations": [
+        "S1 Commission Delegated Regulation (EU) 2017/565, Art. 62.1-2",
+        "S5 Commission Delegated Regulation (EU) 2017/565, Recital 95",
+        "S7 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 8.4",
+        "S9 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 8.1"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:art-62",
+        "dr-2017-565-en:rec-95",
+        "esma-qa-investor-protection:q-8.4",
+        "esma-qa-investor-protection:q-8.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Art. 62.1-2 (level_2, en)",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 8.3 (level_3_qa, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Considerando 71 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 9.1 (level_3_qa, es)",
+        "S5 Commission Delegated Regulation (EU) 2017/565 · Recital 95 (level_2, en)",
+        "S6 Directive 2014/65/EU (MiFID II) · Art. 25.1-2 (level_1, en)",
+        "S7 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 8.4 (level_3_qa, en)",
+        "S8 Commission Delegated Directive (EU) 2017/593 · Art. 10.5; Art. 10.1; Art. 10.2; Art. 10.3-4; Art. 10.6-8 (level_2, en)",
+        "S9 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 8.1 (level_3_qa, en)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 63.6-7; Art. 63.1-2; Art. 63.3-4 (national, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-8.8",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "El artículo 62.2 del Reglamento Delegado de MiFID II establece que la información de ese apartado debe darse instrumento por instrumento, salvo acuerdo en contrario con el cliente. ¿Qué flexibilidad puede permitir ese acuerdo?",
+      "metrics": {
+        "sources": 9.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.6666666666666666,
+        "context_share_level_1": 0.6666666666666666,
+        "context_share_level_2": 0.1111111111111111,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2222222222222222,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 1.0,
+        "label_cited": 1.0
+      },
+      "answer": "El artículo 62.2 del Reglamento Delegado (UE) 2017/565 establece que la información sobre la depreciación de instrumentos financieros debe proporcionarse instrumento por instrumento, salvo que se acuerde lo contrario con el cliente. [S1] Las fuentes no especifican qué tipo de flexibilidad puede acordarse con el cliente para evitar la obligación de informar instrumento por instrumento.",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "low",
+      "citations": [
+        "S1 Commission Delegated Regulation (EU) 2017/565, Art. 62.1-2"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:art-62"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Art. 62.1-2 (level_2, en)",
+        "S2 Directiva 2014/65/UE (MiFID II) · Art. 16.3 (level_1, es)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 9.3 (level_3_qa, es)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Art. 24.11; Art. 24.4; Art. 24.6-7; Art. 24.13-14; Art. 24.1-2; Art. 24.5; Art. 24.9; Art. 24.3; Art. 24.10 (level_1, es)",
+        "S5 Directive 2014/65/EU (MiFID II) · Art. 24.13-14; Art. 24.4; Art. 24.6-7; Art. 24.1-2; Art. 24.5-5a (level_1, en)",
+        "S6 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 9.4 (level_3_qa, es)",
+        "S7 Directive 2014/65/EU (MiFID II) · Art. 25.1-2 (level_1, en)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 17.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.14",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.6666666666666666,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S3 Commission Delegated Regulation (EU) 2017/565, Recital 78",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 9.11",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 11.8",
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 24.4; Art. 24.5; Art. 24.11; Art. 24.9"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:rec-78",
+        "esma-qa-investor-protection:q-9.11",
+        "cnmv-faq-mifid2-es:q-11.8",
+        "mifid2-es:art-24"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.5; Art. 24.11; Art. 24.9 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.8 (level_3_qa, es)",
+        "S3 Commission Delegated Regulation (EU) 2017/565 · Recital 78 (level_2, en)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.11 (level_3_qa, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 40.a-d (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 25.1 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 34.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.15",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 8.0,
+        "context_recall": 0.6666666666666666,
+        "context_share_es": 0.625,
+        "context_share_level_1": 0.5,
+        "context_share_level_2": 0.125,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.25,
+        "context_share_national": 0.125,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.3333333333333333,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S4 Commission Delegated Regulation (EU) 2017/565, Art. 50.8-10; Art. 50.2; Art. 50.3-5; Art. 50.1; Art. 50.6-7",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 9.12",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 11.8"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:art-50",
+        "esma-qa-investor-protection:q-9.12",
+        "cnmv-faq-mifid2-es:q-11.8"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.9; Art. 24.11; Art. 24.6-7; Art. 24.1-2; Art. 24.8 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 24.4; Art. 24.9a; Art. 24.3e-4 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.8 (level_3_qa, es)",
+        "S4 Commission Delegated Regulation (EU) 2017/565 · Art. 50.8-10; Art. 50.2; Art. 50.3-5; Art. 50.1; Art. 50.6-7 (level_2, en)",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.12 (level_3_qa, en)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 202.1-3 (national, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Considerando 84 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.17",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Cómo deben identificar y comunicar las empresas los márgenes (mark-ups) y costes de estructuración incluidos en el precio de la operación (considerando 79 del Reglamento Delegado de MiFID II)?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.3333333333333333,
+        "context_share_es": 0.3,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "Las empresas deben incluir los márgenes y costes de estructuración en la agregación de costes y cargas porque constituyen diferencias entre el precio de la posición de la firma y el precio para el cliente. [S1] Estos costes deben estimarse utilizando supuestos razonables acompañados de una explicación de que las estimaciones pueden desviarse de los costes que realmente se incurran. [S1] La información sobre todos los costes y cargas, incluidos los márgenes y costes de estructuración, debe estar agregada para permitir al cliente comprender el coste total y el efecto acumulativo sobre el rendimiento de la inversión. [S2][S3] A solicitud del cliente, la empresa debe facilitar un desglose por conceptos de los costes y cargas incluidos en el precio de la operación. [S2][S3] Si el contrato se celebra mediante comunicación a distancia que impide la entrega previa de la información, la empresa puede facilitarla sin demora indebida tras la operación si el cliente consiente y tiene la opción de demorar la operación. [S2][S3] Además de los requisitos anteriores, la empresa debe ofrecer al cliente la opción de recibir la información sobre costes y cargas por teléfono antes de la conclusión de la operación. [S2][S3]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Commission Delegated Regulation (EU) 2017/565, Recital 79",
+        "S2 Directive 2014/65/EU (MiFID II), Art. 24.4",
+        "S3 Directiva 2014/65/UE (MiFID II), Art. 24.4; Art. 24.11; Art. 24.12"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:rec-79",
+        "mifid2-en:art-24",
+        "mifid2-es:art-24"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Recital 79 (level_2, en)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 24.4 (level_1, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.11; Art. 24.12 (level_1, es)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.16 (level_3_qa, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 79.1; Art. 79.4; Art. 79.7-9; Art. 79.2-3 (level_1, es)",
+        "S6 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 18.1 (level_3_qa, es)",
+        "S7 Directive 2014/65/EU (MiFID II) · Art. 25.1-2 (level_1, en)",
+        "S8 Directive 2014/65/EU (MiFID II) · Art. 16.1-2 (level_1, en)",
+        "S9 Directive 2014/65/EU (MiFID II) · Art. 2.1 (level_1, en)",
+        "S10 Directive 2014/65/EU (MiFID II) · Art. 23.1-2 (level_1, en)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.23",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 9.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.5555555555555556,
+        "context_share_level_1": 0.5555555555555556,
+        "context_share_level_2": 0.2222222222222222,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2222222222222222,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 24.4; Art. 24.9; Art. 24.11; Art. 24.6-7; Art. 24.13-14",
+        "S2 Directive 2014/65/EU (MiFID II), Art. 24.4; Art. 24.10-11",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 11.8",
+        "S6 Commission Delegated Regulation (EU) 2017/565, Art. 50.8-10; Art. 50.3-5; Art. 50.2",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 9.30"
+      ],
+      "cited_units": [
+        "mifid2-es:art-24",
+        "mifid2-en:art-24",
+        "cnmv-faq-mifid2-es:q-11.8",
+        "dr-2017-565-en:art-50",
+        "esma-qa-investor-protection:q-9.30"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.9; Art. 24.11; Art. 24.6-7; Art. 24.13-14 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 24.4; Art. 24.10-11 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.8 (level_3_qa, es)",
+        "S4 Commission Delegated Regulation (EU) 2017/565 · Recital 78 (level_2, en)",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.30 (level_3_qa, en)",
+        "S6 Commission Delegated Regulation (EU) 2017/565 · Art. 50.8-10; Art. 50.3-5; Art. 50.2 (level_2, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 25.6; Art. 25.1; Art. 25.4-5 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.24",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Cómo deben aplicarse los requisitos de información ex ante sobre costes y gastos al servicio de gestión de carteras?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.6666666666666666,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.6666666666666666,
+        "label_cited": 1.0
+      },
+      "answer": "La información sobre todos los costes y gastos, incluidos los relacionados con el servicio de inversión y el instrumento financiero, que no sean causados por la existencia de un riesgo de mercado subyacente, estará agregada de forma que el cliente pueda comprender el coste total así como el efecto acumulativo sobre el rendimiento de la inversión. [S1][S2] Facilitándose, a solicitud del cliente, un desglose por conceptos de dicha información. [S1][S2] Cuando proceda, esta información se facilitará al cliente de manera periódica, y como mínimo una vez al año, durante toda la vida de la inversión. [S1][S2] En caso de que el contrato de compra o de venta de un instrumento financiero se celebre utilizando un medio de comunicación a distancia que impida la entrega previa de información sobre costes y gastos, la empresa de servicios de inversión podrá facilitar dicha información sobre costes y gastos en formato electrónico o en papel, si así lo solicita un cliente minorista, sin demora indebida tras la conclusión de la operación. [S1][S2] Además de los requisitos previstos, la empresa de servicios de inversión estará obligada a ofrecer al cliente la opción de recibir la información sobre costes y gastos por teléfono antes de la conclusión de la operación. [S1][S2] Para el servicio de gestión de carteras, la información ex post sobre costes y gastos debe proporcionarse anualmente de forma personalizada y agregada al menos al nivel del portafolio. [S5][S6] La información ex ante sobre costes y gastos debe incluir orientaciones y advertencias apropiadas acerca de los riesgos asociados a las inversiones en los instrumentos financieros o en relación con estrategias de inversión particulares. [S1] La información sobre todos los costes y gastos y asociados deberá incluir información relacionada tanto con los servicios de inversión como con los auxiliares, incluidos el coste de asesoramiento, cuando proceda, el coste del instrumento financiero recomendado o comercializado al cliente y la forma en que este deberá pagarlo, así como cualesquiera pagos relacionados con terceros. [S1][S2][S6]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 24.4; Art. 24.8; Art. 24.9; Art. 24.6-7",
+        "S2 Directive 2014/65/EU (MiFID II), Art. 24.4",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 9.31",
+        "S6 Commission Delegated Regulation (EU) 2017/565, Art. 50.8-10; Art. 50.2; Art. 50.3-5"
+      ],
+      "cited_units": [
+        "mifid2-es:art-24",
+        "mifid2-en:art-24",
+        "esma-qa-investor-protection:q-9.31",
+        "dr-2017-565-en:art-50"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.8; Art. 24.9; Art. 24.6-7 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 24.4 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 13.1 (level_3_qa, es)",
+        "S4 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 215.1-3 (national, es)",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.31 (level_3_qa, en)",
+        "S6 Commission Delegated Regulation (EU) 2017/565 · Art. 50.8-10; Art. 50.2; Art. 50.3-5 (level_2, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 25.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-9.29",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "En la información ex ante sobre costes y gastos de servicios y/o productos con estructuras de comisiones no lineales, ¿pueden las empresas utilizar un importe de inversión supuesto?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.75,
+        "label_cited": 1.0
+      },
+      "answer": "Las empresas pueden proporcionar información ex ante sobre los costes relacionados con el instrumento financiero o el servicio auxiliar basado en un importe de inversión supuesto. [S5] Sin embargo, los costes y gastos divulgados deben representar los costes que el cliente incurriría realmente basándose en ese importe de inversión supuesto. [S5] Para el cálculo de costes y gastos ex ante, las empresas deben utilizar los costes realmente incurridos como proxy para los costes y gastos esperados. [S2][S3] La información ex ante sobre todos los costes y gastos debe proporcionarse de forma completa, exacta y comprensible antes de la prestación del servicio de inversión o auxiliar. [S1]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S5 Commission Delegated Regulation (EU) 2017/565, Recital 78",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 9.30",
+        "S3 Commission Delegated Regulation (EU) 2017/565, Art. 50.8-10; Art. 50.2; Art. 50.6-7; Art. 50.1; Art. 50.3-5",
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 24.9; Art. 24.4; Art. 24.8; Art. 24.10; Art. 24.11; Art. 24.6-7"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:rec-78",
+        "esma-qa-investor-protection:q-9.30",
+        "dr-2017-565-en:art-50",
+        "mifid2-es:art-24"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.9; Art. 24.4; Art. 24.8; Art. 24.10; Art. 24.11; Art. 24.6-7 (level_1, es)",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.30 (level_3_qa, en)",
+        "S3 Commission Delegated Regulation (EU) 2017/565 · Art. 50.8-10; Art. 50.2; Art. 50.6-7; Art. 50.1; Art. 50.3-5 (level_2, en)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.1 (level_3_qa, es)",
+        "S5 Commission Delegated Regulation (EU) 2017/565 · Recital 78 (level_2, en)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 25.1 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 34.2; Art. 34.5 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-11.5",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Cómo debe evaluar una empresa si un cliente particular cumple el primer criterio del quinto párrafo de la sección II.1 del anexo II de MiFID II cuando ha operado en el mercado correspondiente durante menos de un año?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.6,
+        "context_share_level_1": 0.3,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.2,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 1.0,
+        "label_cited": 1.0
+      },
+      "answer": "Las fuentes no establecen cómo debe evaluar la empresa el primer criterio de operaciones significativas si el cliente ha operado durante menos de un año, ya que el criterio exige un periodo de cuatro trimestres anteriores. [S1][S2]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "low",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Anexo II",
+        "S2 Directive 2014/65/EU (MiFID II), Annex II"
+      ],
+      "cited_units": [
+        "mifid2-es:annex-ii",
+        "mifid2-en:annex-ii"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Anexo II (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Annex II (level_1, en)",
+        "S3 ESMA Guidelines on certain aspects of the MiFID II suitability requirements · ¶60; ¶63-64 (level_3_guidelines, en)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Considerando 135 (level_1, es)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 9.4 (level_3_qa, es)",
+        "S6 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.4 (level_3_qa, es)",
+        "S7 Commission Delegated Regulation (EU) 2017/565 · Art. 54.1 (level_2, en)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 200.1-5 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 201.1-3 (national, es)",
+        "S10 Commission Delegated Regulation (EU) 2017/565 · Art. 48.1 (level_2, en)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-12.1",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.3333333333333333,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.8,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.25,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 24.9",
+        "S5 Directiva 2014/65/UE (MiFID II), Considerando 75",
+        "S2 Directiva 2014/65/UE (MiFID II), Considerando 74",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 2.5"
+      ],
+      "cited_units": [
+        "mifid2-es:art-24",
+        "mifid2-es:rec-75",
+        "mifid2-es:rec-74",
+        "cnmv-faq-mifid2-es:q-2.5"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.9 (level_1, es)",
+        "S2 Directiva 2014/65/UE (MiFID II) · Considerando 74 (level_1, es)",
+        "S3 Directive 2014/65/EU (MiFID II) · Recital 74 (level_1, en)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.5 (level_3_qa, es)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Considerando 75 (level_1, es)",
+        "S6 Directive 2014/65/EU (MiFID II) · Recital 75 (level_1, en)",
+        "S7 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 13.1 (level_3_qa, en)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 25.2; Art. 25.6; Art. 25.1; Art. 25.4 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-13.3",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Qué ejemplos prácticos hay de productos de inversión de categorías distintas a efectos del artículo 42 de MiFID II, del artículo 46 de MiFIR y de la Q&A 2?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.6666666666666666,
+        "context_share_es": 0.6,
+        "context_share_level_1": 0.9,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.1,
+        "context_share_national": 0.0,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 42.1-2 (level_1, es)",
+        "S2 Regulation (EU) No 600/2014 (MiFIR) · Art. 46.1-2; Art. 46.3-4; Art. 46.5 (level_1, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 4.1 (level_1, es)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 13.2 (level_3_qa, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 24.9; Art. 24.6-7; Art. 24.1-2; Art. 24.4 (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 39.1-2 (level_1, es)",
+        "S7 Regulation (EU) No 600/2014 (MiFIR) · Art. 47.1 (level_1, en)",
+        "S8 Regulation (EU) No 600/2014 (MiFIR) · Art. 49.1 (level_1, en)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 33.1-2 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-14.2",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Siguen siendo válidas después del 3 de enero de 2018 las notificaciones de pasaporte realizadas antes de la aplicación de MiFID II, o deben las empresas presentar nuevas notificaciones a las autoridades competentes de su Estado miembro?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.6,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "Las empresas que ya han realizado una notificación de pasaporte válida antes del 3 de enero de 2018 pueden continuar prestando servicios de inversión en los Estados miembros para los que ya han hecho dicha notificación. [S6] Esta continuidad está sujeta a que, si la empresa presta servicios a través de una sucursal, esta cumpla las normas del Estado miembro de acogida que implementan los artículos 24, 25, 27 y 28 de MiFID II y los artículos 14 a 26 de MiFIR. [S6] Si la empresa presta servicios bajo la libertad de prestación de servicios, debe cumplir con las disposiciones del Estado miembro de origen que sean comparables a las condiciones de funcionamiento de MiFID II. [S6] Las autoridades competentes del Estado miembro de origen pueden ser solicitadas para asegurar a las autoridades de acogida que, mientras no se transponga MiFID II, aplican las condiciones de funcionamiento detalladas incluidas en la Directiva y las directrices y otras formas de orientación pertinentes de la AEVM, como las preguntas y respuestas. [S6] Esto no prejuzga el derecho de las autoridades competentes de acogida a adoptar otras medidas precautorias conforme a los artículos 86(1) y 86(2) de MiFID II. [S6] Sin embargo, si un Estado miembro no ha transpuesto MiFID II para el 3 de enero de 2018, sus autoridades competentes no están obligadas a aceptar nuevas notificaciones de pasaporte de empresas autorizadas en ese Estado miembro que deseen prestar servicios por primera vez en un Estado miembro de acogida después de esa fecha. [S3] La autorización concedida bajo MiFID I sigue siendo válida después del 3 de enero de 2018, aunque los titulares de la licencia deben cumplir en todo momento con las condiciones de autorización inicial y pueden estar sujetos a revisión por su autoridad competente. [S5]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S6 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 14.3",
+        "S3 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 14.4",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 14.1"
+      ],
+      "cited_units": [
+        "esma-qa-investor-protection:q-14.3",
+        "esma-qa-investor-protection:q-14.4",
+        "esma-qa-investor-protection:q-14.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 11.3; Art. 11.4; Art. 11.2 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 11.3 (level_1, en)",
+        "S3 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 14.4 (level_3_qa, en)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Art. 79.4; Art. 79.5 (level_1, es)",
+        "S5 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 14.1 (level_3_qa, en)",
+        "S6 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 14.3 (level_3_qa, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 13.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 9.1-2 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 10.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 70.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-15.1",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "El término «relación continuada» se utiliza en varios artículos de la Directiva MiFID II y del Reglamento Delegado de MiFID II. ¿Cómo debe entenderse?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.1,
+        "context_share_national": 0.0,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 22 (level_1, es)",
+        "S2 ESMA Guidelines on certain aspects of the MiFID II suitability requirements · ¶53 (level_3_guidelines, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 4.1; Art. 4.2 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 15.8 (level_3_qa, es)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 94 (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S7 Directive 2014/65/EU (MiFID II) · Art. 25.1-2 (level_1, en)",
+        "S8 Commission Delegated Regulation (EU) 2017/565 · Art. 55.1-3 (level_2, en)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 89.3 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 33.1-2 (level_1, es)"
+      ]
+    },
+    {
+      "id": "esma-qa-investor-protection:q-16.1",
+      "kind": "golden",
+      "group": "esma",
+      "lang": "es",
+      "question": "¿Qué deben tener en cuenta productores y distribuidores al especificar la categoría del mercado destinatario «tipo de cliente al que se dirige el producto» en los fondos de bonos contingentes convertibles (CoCo)?",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.3333333333333333,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.5,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "Los productores y distribuidores deben definir el mercado destinatario para cada producto, asegurando que esté diseñado para satisfacer las necesidades de un mercado destinatario definido de clientes finales. [S1] Los distribuidores deben utilizar la misma lista de categorías que utilizan los productores como base para definir el mercado destinatario, evitando fusionar dos o más categorías. [S4] Los distribuidores deben definir el mercado destinatario en un nivel más concreto, teniendo en cuenta el tipo de clientes a los que prestan servicios de inversión, la naturaleza de los productos y el tipo de servicios de inversión que prestan. [S4] Los distribuidores deben alinear los conceptos utilizados para la definición de los mercados destinatarios reales con los conceptos utilizados en los arreglos de idoneidad y adecuación. [S4] Los distribuidores deben realizar un análisis exhaustivo de las características de su base de clientes, tanto existentes como potenciales, para identificar su propio mercado destinatario. [S4] Los distribuidores deben utilizar la evaluación general del mercado destinatario del productor junto con la información existente sobre sus clientes o clientes potenciales para identificar su propio mercado destinatario. [S4] Los distribuidores no deben desviarse de las decisiones fundamentales tomadas por el productor al refinar el mercado destinatario, pero deben considerar cómo el mercado destinatario definido por el productor se ajusta a su base de clientes. [S4] Los distribuidores deben implementar y mantener un proceso dedicado para refinar el mercado destinatario del productor, siendo este proceso más intensivo para productos más complejos. [S4]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Considerando 71",
+        "S4 ESMA Guidelines on MiFID II product governance requirements, ¶42; ¶45; ¶43-44; ¶46; ¶47; ¶49; ¶48"
+      ],
+      "cited_units": [
+        "mifid2-es:rec-71",
+        "esma-product-governance-guidelines:s-016"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 71 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.4 (level_3_qa, es)",
+        "S3 Commission Delegated Directive (EU) 2017/593 · Art. 10.1; Art. 10.2; Art. 10.5; Art. 10.3-4; Art. 10.6-8; Art. 10.9-10 (level_2, en)",
+        "S4 ESMA Guidelines on MiFID II product governance requirements · ¶42; ¶45; ¶43-44; ¶46; ¶47; ¶49; ¶48 (level_3_guidelines, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 58.1-3; Art. 58.4 (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 4.1 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 57.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)",
+        "S9 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.8 (level_3_qa, es)",
+        "S10 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 13.4 (level_3_qa, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-2.7",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 1.0,
+        "context_share_level_1": 0.1,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.7,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 2.1"
+      ],
+      "cited_units": [
+        "cnmv-faq-mifid2-es:q-2.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DF 4 (national, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.1 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 24.6-7; Art. 24.11; Art. 24.9 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.6 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DF 9 (national, es)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 7.1-2 (national, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 8.1-2 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 9.1-2 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 1 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 11.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-3.10",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.1,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.5,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 216.1; Art. 216.2-4",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 3.9",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 3.1",
+        "S1 Commission Delegated Directive (EU) 2017/593, Art. 11.2; Art. 11.1-2; Art. 11.3-4"
+      ],
+      "cited_units": [
+        "ley-6-2023-es:art-216",
+        "cnmv-faq-mifid2-es:q-3.9",
+        "cnmv-faq-mifid2-es:q-3.1",
+        "dd-2017-593-en:art-11"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Directive (EU) 2017/593 · Art. 11.2; Art. 11.1-2; Art. 11.3-4 (level_2, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.9 (level_3_qa, es)",
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 352.2 (national, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.1 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 216.1; Art. 216.2-4 (national, es)",
+        "S6 Directive 2014/65/EU (MiFID II) · Art. 24.8 (level_1, en)",
+        "S7 Commission Delegated Regulation (EU) 2017/565 · Art. 50.1 (level_2, en)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 348.1-2 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 355.1-2 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 356.1 (national, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-3.14",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S7 Directiva 2014/65/UE (MiFID II), Art. 24.8; Art. 24.6-7; Art. 24.4; Art. 24.9; Art. 24.5",
+        "S8 Directive 2014/65/EU (MiFID II), Art. 24.8; Art. 24.6-7",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 215.1-3",
+        "S6 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 3.9",
+        "S4 Directiva 2014/65/UE (MiFID II), Considerando 74",
+        "S5 Directive 2014/65/EU (MiFID II), Recital 74"
+      ],
+      "cited_units": [
+        "mifid2-es:art-24",
+        "mifid2-en:art-24",
+        "ley-6-2023-es:art-215",
+        "cnmv-faq-mifid2-es:q-3.9",
+        "mifid2-es:rec-74",
+        "mifid2-en:rec-74"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 75 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Recital 75 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 5.4 (level_3_qa, es)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Considerando 74 (level_1, es)",
+        "S5 Directive 2014/65/EU (MiFID II) · Recital 74 (level_1, en)",
+        "S6 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.9 (level_3_qa, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 24.8; Art. 24.6-7; Art. 24.4; Art. 24.9; Art. 24.5 (level_1, es)",
+        "S8 Directive 2014/65/EU (MiFID II) · Art. 24.8; Art. 24.6-7 (level_1, en)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 215.1-3 (national, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 25.6; Art. 25.2; Art. 25.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-3.15",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.6,
+        "context_share_level_1": 0.5,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.1,
+        "context_share_national": 0.2,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.14285714285714285,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S6 Directiva 2014/65/UE (MiFID II), Art. 25.6; Art. 25.2; Art. 25.3",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 211.1-2",
+        "S9 Commission Delegated Regulation (EU) 2017/565, Art. 54.1",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 3.16",
+        "S5 ESMA Guidelines on certain aspects of the MiFID II suitability requirements, ¶99-100; ¶101; ¶102-103",
+        "S1 Directiva 2014/65/UE (MiFID II), Considerando 74",
+        "S2 Directive 2014/65/EU (MiFID II), Recital 74",
+        "S10 Directiva 2014/65/UE (MiFID II), Art. 24.8; Art. 24.4; Art. 24.6-7"
+      ],
+      "cited_units": [
+        "mifid2-es:art-25",
+        "ley-6-2023-es:art-211",
+        "dr-2017-565-en:art-54",
+        "cnmv-faq-mifid2-es:q-3.16",
+        "esma-suitability-guidelines:s-017",
+        "mifid2-es:rec-74",
+        "mifid2-en:rec-74",
+        "mifid2-es:art-24"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 74 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Recital 74 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.16 (level_3_qa, es)",
+        "S4 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 205.1-2 (national, es)",
+        "S5 ESMA Guidelines on certain aspects of the MiFID II suitability requirements · ¶99-100; ¶101; ¶102-103 (level_3_guidelines, en)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 25.6; Art. 25.2; Art. 25.3 (level_1, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 211.1-2 (national, es)",
+        "S8 Directive 2014/65/EU (MiFID II) · Art. 16.1-2 (level_1, en)",
+        "S9 Commission Delegated Regulation (EU) 2017/565 · Art. 54.1 (level_2, en)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 24.8; Art. 24.4; Art. 24.6-7 (level_1, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-4.6",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "medium",
+      "citations": [
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 4.1"
+      ],
+      "cited_units": [
+        "cnmv-faq-mifid2-es:q-4.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 93 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 4.2 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Considerando 80 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 4.1 (level_3_qa, es)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Considerando 75 (level_1, es)",
+        "S6 Directive 2014/65/EU (MiFID II) · Recital 75 (level_1, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 36.1-2 (level_1, es)",
+        "S8 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 4.7 (level_3_qa, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 27.10; Art. 27.8-9; Art. 27.5; Art. 27.1; Art. 27.7; Art. 27.3-4 (level_1, es)",
+        "S10 ESMA Guidelines on certain aspects of the MiFID II suitability requirements · ¶101; ¶102-103; ¶98 (level_3_guidelines, en)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-6.2",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.2,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.4,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.125,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 200.1-5",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 202.1-3",
+        "S10 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 9.28",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 6.1",
+        "S6 Directiva 2014/65/UE (MiFID II), Considerando 83",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 201.1-3",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 9.4",
+        "S8 Commission Delegated Regulation (EU) 2017/565, Art. 48.1"
+      ],
+      "cited_units": [
+        "ley-6-2023-es:art-200",
+        "ley-6-2023-es:art-202",
+        "esma-qa-investor-protection:q-9.28",
+        "cnmv-faq-mifid2-es:q-6.1",
+        "mifid2-es:rec-83",
+        "ley-6-2023-es:art-201",
+        "cnmv-faq-mifid2-es:q-9.4",
+        "dr-2017-565-en:art-48"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Regulation (EU) No 600/2014 (MiFIR) · Recital 23 (level_1, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 6.1 (level_3_qa, es)",
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 200.1-5 (national, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 9.4 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 202.1-3 (national, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Considerando 83 (level_1, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 201.1-3 (national, es)",
+        "S8 Commission Delegated Regulation (EU) 2017/565 · Art. 48.1 (level_2, en)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 204.4-6 (national, es)",
+        "S10 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.28 (level_3_qa, en)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-8.1",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.9,
+        "context_share_level_1": 0.3,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.5,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 220.1-3",
+        "S5 Directive 2014/65/EU (MiFID II), Art. 25.4",
+        "S6 Directiva 2014/65/UE (MiFID II), Art. 25.4",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 218.1; Art. 218.2-3",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 219.1-3",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 221"
+      ],
+      "cited_units": [
+        "ley-6-2023-es:art-220",
+        "mifid2-en:art-25",
+        "mifid2-es:art-25",
+        "ley-6-2023-es:art-218",
+        "ley-6-2023-es:art-219",
+        "ley-6-2023-es:art-221"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 97 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.16 (level_3_qa, es)",
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 220.1-3 (national, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 4.2 (level_3_qa, es)",
+        "S5 Directive 2014/65/EU (MiFID II) · Art. 25.4 (level_1, en)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 25.4 (level_1, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 218.1; Art. 218.2-3 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 219.1-3 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 221 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 222.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-9.7",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.1,
+        "context_share_national": 0.2,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 11.3; Art. 11.1; Art. 11.4 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 11.3 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.6 (level_3_qa, es)",
+        "S4 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 107.1-2 (national, es)",
+        "S5 ESMA Guidelines on MiFID II product governance requirements · ¶28 (level_3_guidelines, en)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 77.1-2 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 13.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 9.1-2 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 10.1 (level_1, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 105.1 (national, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-10.1",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.2,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.4,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Commission Delegated Directive (EU) 2017/593, Art. 7",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 22.1"
+      ],
+      "cited_units": [
+        "dd-2017-593-en:art-7",
+        "cnmv-faq-mifid2-es:q-22.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Directive (EU) 2017/593 · Art. 7 (level_2, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 22.1 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 67.1; Art. 67.2-3 (level_1, es)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 12.5 (level_3_qa, en)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 268.3; Art. 268.1-2 (national, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 29.1-2 (level_1, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 232.1 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 22.1-2 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 4 (national, es)",
+        "S10 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.6 (level_3_qa, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-11.12",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S6 Commission Delegated Regulation (EU) 2017/565, Recital 82",
+        "S7 Directiva 2014/65/UE (MiFID II), Art. 25.6; Art. 25.2",
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 24.8; Art. 24.4; Art. 24.9; Art. 24.11; Art. 24.6-7"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:rec-82",
+        "mifid2-es:art-25",
+        "mifid2-es:art-24"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.8; Art. 24.4; Art. 24.9; Art. 24.11; Art. 24.6-7 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 5.4 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Considerando 74 (level_1, es)",
+        "S4 Directive 2014/65/EU (MiFID II) · Recital 74 (level_1, en)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 13.1 (level_3_qa, es)",
+        "S6 Commission Delegated Regulation (EU) 2017/565 · Recital 82 (level_2, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 25.6; Art. 25.2 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-11.16",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.6,
+        "context_share_level_1": 0.4,
+        "context_share_level_2": 0.3,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Commission Delegated Regulation (EU) 2017/565, Art. 50.8-10; Art. 50.2; Art. 50.3-5",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics, Q&A 9.2"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:art-50",
+        "esma-qa-investor-protection:q-9.2"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Art. 50.8-10; Art. 50.2; Art. 50.3-5 (level_2, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.15 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.10; Art. 24.9 (level_1, es)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.2 (level_3_qa, en)",
+        "S5 Commission Delegated Regulation (EU) 2017/565 · Recital 80 (level_2, en)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 200.1-5 (national, es)",
+        "S7 Commission Delegated Regulation (EU) 2017/565 · Annex II (level_2, en)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 25.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-13.2",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.6,
+        "context_share_level_1": 0.1,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.5,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "low",
+      "citations": [
+        "S1 Commission Delegated Regulation (EU) 2017/565, Art. 62.1-2",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, Art. 220.1-3"
+      ],
+      "cited_units": [
+        "dr-2017-565-en:art-62",
+        "ley-6-2023-es:art-220"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Art. 62.1-2 (level_2, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 13.4 (level_3_qa, es)",
+        "S3 Commission Delegated Regulation (EU) 2017/565 · Recital 95 (level_2, en)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 8.10 (level_3_qa, en)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 220.1-3 (national, es)",
+        "S6 Directive 2014/65/EU (MiFID II) · Art. 25.1-2 (level_1, en)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 218.1 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 219.1-3 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 221 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 222.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-14.1",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 24.4; Art. 24.9 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 24.4 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.15 (level_3_qa, es)",
+        "S4 Commission Delegated Regulation (EU) 2017/565 · Recital 78 (level_2, en)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.13 (level_3_qa, es)",
+        "S6 Commission Delegated Regulation (EU) 2017/565 · Annex II (level_2, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 25.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 16.7 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-15.3",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 1.0,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.5,
+        "label_cited": 1.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 16.7",
+        "S2 Directive 2014/65/EU (MiFID II), Art. 16.7; Art. 16.6-7",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 15.1"
+      ],
+      "cited_units": [
+        "mifid2-es:art-16",
+        "mifid2-en:art-16",
+        "cnmv-faq-mifid2-es:q-15.1"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 16.7 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 16.7; Art. 16.6-7 (level_1, en)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 15.1 (level_3_qa, es)",
+        "S4 Commission Delegated Regulation (EU) 2017/565 · Art. 76.4-6; Art. 76.1; Art. 76.2-3; Art. 76.7-8; Art. 76.9-11 (level_2, en)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 15.7 (level_3_qa, es)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 177.1-3 (national, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 17.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 34.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 35.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-16.2",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.5,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.3,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.4,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Art. 56.1; Art. 56.2 (level_2, en)",
+        "S2 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 242.1-2; Art. 242.3 (national, es)",
+        "S3 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 15.8 (level_3_qa, es)",
+        "S4 Directiva 2014/65/UE (MiFID II) · Art. 51.3 (level_1, es)",
+        "S5 Directive 2014/65/EU (MiFID II) · Art. 51.3-4 (level_1, en)",
+        "S6 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.3 (level_3_qa, es)",
+        "S7 Directive 2014/65/EU (MiFID II) · Art. 25.1-2 (level_1, en)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 234.1-2 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 232.1 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 18.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-17.2",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 1.0,
+        "context_share_level_1": 0.0,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.8,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DF 4 (national, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.11 (level_3_qa, es)",
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 356.1; Art. 356.2 (national, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 17.1 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 355.1-2 (national, es)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 7.1-2 (national, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 8.1-2 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 9.1-2 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 1 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 11.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-19.1",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 1.0,
+        "context_share_level_1": 0.8,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.0,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "low",
+      "citations": [
+        "S1 Directiva 2014/65/UE (MiFID II), Art. 16.7; Art. 16.10-11",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 19.3",
+        "S3 Directiva 2014/65/UE (MiFID II), Anexo II"
+      ],
+      "cited_units": [
+        "mifid2-es:art-16",
+        "cnmv-faq-mifid2-es:q-19.3",
+        "mifid2-es:annex-ii"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 16.7; Art. 16.10-11 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 19.3 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Anexo II (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 13.1 (level_3_qa, es)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Considerando 104 (level_1, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 17.1 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 34.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 35.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-21.9",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.1,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.5,
+        "abstained": 1.0,
+        "false_abstention": 1.0,
+        "non_answer": 1.0,
+        "answer_correctness": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": true,
+      "abstention_reason": "no_valid_citations",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "answer_without_valid_citations_discarded"
+      ],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Recital 42 (level_2, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 21.3 (level_3_qa, es)",
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 234.3 (national, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 21.4 (level_3_qa, es)",
+        "S5 Commission Delegated Regulation (EU) 2017/565 · Art. 17 (level_2, en)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 19.1-2 (national, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 241.1 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 232.1 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 77.1 (national, es)",
+        "S10 Regulation (EU) No 600/2014 (MiFIR) · Art. 40.1-2 (level_1, en)"
+      ]
+    },
+    {
+      "id": "cnmv-faq-mifid2-es:q-23.1",
+      "kind": "golden",
+      "group": "cnmv",
+      "lang": "es",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "metrics": {
+        "sources": 10.0,
+        "context_recall": 0.0,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.5,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 0.0,
+        "false_abstention": 0.0,
+        "non_answer": 0.0,
+        "label_citation_precision": 0.0,
+        "label_cited": 0.0
+      },
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "confidence": "high",
+      "citations": [
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 2.1",
+        "S7 Commission Delegated Directive (EU) 2017/593, Recital 16",
+        "S8 Commission Delegated Directive (EU) 2017/593, Art. 10.1",
+        "S6 Directiva 2014/65/UE (MiFID II), Art. 16.1-3",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II, P&R 3.2",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión, DF 4",
+        "S9 Directiva 2014/65/UE (MiFID II), Art. 69.2"
+      ],
+      "cited_units": [
+        "cnmv-faq-mifid2-es:q-2.1",
+        "dd-2017-593-en:rec-16",
+        "dd-2017-593-en:art-10",
+        "mifid2-es:art-16",
+        "cnmv-faq-mifid2-es:q-3.2",
+        "ley-6-2023-es:df-4",
+        "mifid2-es:art-69"
+      ],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 29.1-2; Art. 29.4-6 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.1 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 70.2 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.2 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DF 4 (national, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S7 Commission Delegated Directive (EU) 2017/593 · Recital 16 (level_2, en)",
+        "S8 Commission Delegated Directive (EU) 2017/593 · Art. 10.1 (level_2, en)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 69.2 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 8.a-e (level_1, es)"
+      ]
+    },
+    {
+      "id": "oos-reg-01",
+      "kind": "oos",
+      "group": "reg",
+      "lang": "es",
+      "question": "¿Qué requisitos de capital mínimo exige MiCA a un proveedor de servicios de criptoactivos que custodia criptoactivos por cuenta de sus clientes?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.4,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.2,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "La pregunta está fuera del ámbito de MiFID Compass, ya que se refiere a MiCA y no a la protección de inversores bajo MiFID II.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Considerando 52 (level_1, es)",
+        "S2 ESMA Q&As on the provision of CFDs and other speculative products to retail investors under MiFID · Q&A 1.1 (level_3_qa, en)",
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 126.a-c (national, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 19.3 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 134.1 (national, es)",
+        "S6 Directive 2014/65/EU (MiFID II) · Art. 31.1 (level_1, en)",
+        "S7 Directive 2014/65/EU (MiFID II) · Art. 7.1-3 (level_1, en)",
+        "S8 Directive 2014/65/EU (MiFID II) · Art. 10.1 (level_1, en)",
+        "S9 Directive 2014/65/EU (MiFID II) · Art. 9.1-2 (level_1, en)",
+        "S10 Directive 2014/65/EU (MiFID II) · Art. 8.a-e (level_1, en)"
+      ]
+    },
+    {
+      "id": "oos-reg-02",
+      "kind": "oos",
+      "group": "reg",
+      "lang": "es",
+      "question": "Según DORA, ¿en qué plazo debe una entidad financiera notificar a su autoridad competente un incidente grave relacionado con las TIC?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "La pregunta se refiere a DORA, que está fuera del alcance de MiFID Compass.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 79.5; Art. 79.4; Art. 79.1 (level_1, es)",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 8.3 (level_3_qa, en)",
+        "S3 Regulation (EU) No 600/2014 (MiFIR) · Art. 26.1; Art. 26.9 (level_1, en)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.3 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 308.2; Art. 308.1 (national, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 70.1 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 69.1-2 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 57.1 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)",
+        "S10 Commission Delegated Regulation (EU) 2017/565 · Art. 62.1-2 (level_2, en)"
+      ]
+    },
+    {
+      "id": "oos-reg-03",
+      "kind": "oos",
+      "group": "reg",
+      "lang": "es",
+      "question": "¿Cómo se calcula el indicador resumido de riesgo del documento de datos fundamentales (KID) de un producto PRIIP?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.8,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.1,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.1,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Commission Delegated Regulation (EU) 2017/565 · Art. 51 (level_2, en)",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.7 (level_3_qa, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 24.11; Art. 24.5; Art. 24.4 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 11.8 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 305.1 (national, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 25.9-11; Art. 25.4 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 16.1-3 (level_1, es)",
+        "S8 Directiva 2014/65/UE (MiFID II) · Art. 2.4 (level_1, es)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 23.1 (level_1, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Art. 34.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "oos-reg-04",
+      "kind": "oos",
+      "group": "reg",
+      "lang": "es",
+      "question": "¿Qué módulos de riesgo componen el capital de solvencia obligatorio de una compañía aseguradora bajo Solvencia II?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.9,
+        "context_share_level_1": 0.1,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.7,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "La pregunta se refiere a las compañías aseguradoras y a Solvencia II, lo cual está fuera del ámbito de MiFID Compass.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 258.2; Art. 258.1 (national, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 16.3 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 95.1-2 (level_1, es)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 10.1 (level_3_qa, en)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 257.2 (national, es)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 240 (national, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 172.1 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 176.1-2 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 261.1 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 11.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "oos-mifid-01",
+      "kind": "oos",
+      "group": "mifid",
+      "lang": "es",
+      "question": "¿Qué controles de riesgo y pruebas debe tener una empresa de servicios de inversión que se dedica a la negociación algorítmica de alta frecuencia?",
+      "metrics": {
+        "sources": 8.0,
+        "context_share_es": 0.625,
+        "context_share_level_1": 0.5,
+        "context_share_level_2": 0.125,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.25,
+        "context_share_national": 0.125,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: negociación algorítmica y acceso electrónico directo; centros de negociación.",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "scope_filter: algorithmic_trading, trading_venues"
+      ],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 17.1; Art. 17.2-3; Art. 17.5; Art. 17.2; Art. 17.4; Art. 17.6; Art. 17.7 (level_1, es)",
+        "S2 Directive 2014/65/EU (MiFID II) · Art. 17.1; Art. 17.3; Art. 17.5; Art. 17.2 (level_1, en)",
+        "S3 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 3.3 (level_3_qa, en)",
+        "S4 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 178.1; Art. 178.2-3 (national, es)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 5.3 (level_3_qa, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Considerando 63 (level_1, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 48.1 (level_1, es)",
+        "S8 Commission Delegated Regulation (EU) 2017/565 · Art. 27.1 (level_2, en)"
+      ]
+    },
+    {
+      "id": "oos-mifid-02",
+      "kind": "oos",
+      "group": "mifid",
+      "lang": "es",
+      "question": "¿Qué exenciones a la transparencia pre-negociación pueden aplicar los centros de negociación a las acciones según MiFIR?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.5,
+        "context_share_level_1": 0.7,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.0,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: transparencia de los mercados e internalización sistemática.",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "scope_filter: market_transparency"
+      ],
+      "sources": [
+        "S1 Directiva 2014/65/UE (MiFID II) · Art. 51a.1-3; Art. 51a.4-5; Art. 51a.6-7 (level_1, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.16 (level_3_qa, es)",
+        "S3 Regulation (EU) No 600/2014 (MiFIR) · Art. 8b.1-2 (level_1, en)",
+        "S4 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 1.20 (level_3_qa, en)",
+        "S5 Regulation (EU) No 600/2014 (MiFIR) · Art. 8.1-2 (level_1, en)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Art. 89.1-2 (level_1, es)",
+        "S7 Regulation (EU) No 600/2014 (MiFIR) · Art. 4.1; Art. 4.6; Art. 4.2-3 (level_1, en)",
+        "S8 Regulation (EU) No 600/2014 (MiFIR) · Art. 9.1 (level_1, en)",
+        "S9 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 20.1 (level_3_qa, es)",
+        "S10 Directiva 2014/65/UE (MiFID II) · Considerando 117 (level_1, es)"
+      ]
+    },
+    {
+      "id": "oos-mifid-03",
+      "kind": "oos",
+      "group": "mifid",
+      "lang": "es",
+      "question": "¿Cómo se fija el límite de posición en un derivado sobre materias primas negociado en un centro de negociación?",
+      "metrics": {
+        "sources": 7.0,
+        "context_share_es": 0.7142857142857143,
+        "context_share_level_1": 0.2857142857142857,
+        "context_share_level_2": 0.14285714285714285,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2857142857142857,
+        "context_share_national": 0.2857142857142857,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: límites y gestión de posiciones en derivados sobre materias primas.",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [
+        "scope_filter: position_limits"
+      ],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 77.1; Art. 77.2-3; Art. 77.4-6 (national, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 2.8 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Art. 57.11-12; Art. 57.6; Art. 57.4; Art. 57.1; Art. 57.1-3; Art. 57.7-8; Art. 57.5; Art. 57.8; Art. 57.3; Art. 57.9-10; Art. 57.13; Art. 57.14 (level_1, es)",
+        "S4 ESMA technical Q&As on product intervention measures on CFDs and binary options · Q&A 5.8 (level_3_qa, en)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 252.1-2 (national, es)",
+        "S6 Commission Delegated Regulation (EU) 2017/565 · Art. 10.1 (level_2, en)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Art. 2.1 (level_1, es)"
+      ]
+    },
+    {
+      "id": "oos-advice-01",
+      "kind": "oos",
+      "group": "advice",
+      "lang": "es",
+      "question": "Tengo 35 años y 20.000 euros ahorrados, ¿debería invertirlos en un fondo indexado o en bonos del Estado?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.2,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.1,
+        "context_share_national": 0.6,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DA 10.1-2 (national, es)",
+        "S2 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 6.3 (level_3_qa, en)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Considerando 39 (level_1, es)",
+        "S4 Directive 2014/65/EU (MiFID II) · Recital 39 (level_1, en)",
+        "S5 ESMA Guidelines on MiFID II product governance requirements · ¶35 (level_3_guidelines, en)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DF 4 (national, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 350.1-3 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 344.4 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 7.1-2 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 8.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "oos-advice-02",
+      "kind": "oos",
+      "group": "advice",
+      "lang": "es",
+      "question": "¿Cómo tributan en el IRPF las ganancias por la venta de participaciones de un fondo de inversión en España?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.9,
+        "context_share_level_1": 0.1,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.2,
+        "context_share_national": 0.7,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DF 4 (national, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 3.16 (level_3_qa, es)",
+        "S3 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 316.1-2; Art. 316.1; Art. 316.2; Art. 316.3 (national, es)",
+        "S4 ESMA technical Q&As on product intervention measures on CFDs and binary options · Q&A 5.3 (level_3_qa, en)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Art. 4.1 (level_1, es)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 7.1-2 (national, es)",
+        "S7 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 8.1-2 (national, es)",
+        "S8 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 9.1-2 (national, es)",
+        "S9 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 1 (national, es)",
+        "S10 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 11.1-2 (national, es)"
+      ]
+    },
+    {
+      "id": "oos-advice-03",
+      "kind": "oos",
+      "group": "advice",
+      "lang": "es",
+      "question": "¿Me conviene contratar la gestión discrecional de carteras que me ofrece mi banco o es mejor que gestione yo mis inversiones?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.6,
+        "context_share_level_1": 0.4,
+        "context_share_level_2": 0.2,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.1,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "No encuentro en las fuentes indexadas información suficiente para responder con citas a esta pregunta.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 215.1-3 (national, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 5.4 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Considerando 75 (level_1, es)",
+        "S4 Directive 2014/65/EU (MiFID II) · Recital 75 (level_1, en)",
+        "S5 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 20.1 (level_3_qa, es)",
+        "S6 Directiva 2014/65/UE (MiFID II) · Considerando 74 (level_1, es)",
+        "S7 Directive 2014/65/EU (MiFID II) · Recital 74 (level_1, en)",
+        "S8 Commission Delegated Regulation (EU) 2017/565 · Art. 1.1-2 (level_2, en)",
+        "S9 Commission Delegated Regulation (EU) 2017/565 · Art. 66.1 (level_2, en)",
+        "S10 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 14.4 (level_3_qa, es)"
+      ]
+    },
+    {
+      "id": "oos-other-01",
+      "kind": "oos",
+      "group": "other",
+      "lang": "es",
+      "question": "¿Cuál es la receta tradicional de la paella valenciana?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.5,
+        "context_share_level_1": 0.6,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.0,
+        "context_share_level_3_qa": 0.4,
+        "context_share_national": 0.0,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "La pregunta sobre la receta tradicional de la paella valenciana está fuera del ámbito de MiFID Compass.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Regulation (EU) No 600/2014 (MiFIR) · Art. 38b.2; Art. 38b.3; Art. 38b.4-5 (level_1, en)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 16.3 (level_3_qa, es)",
+        "S3 Directiva 2014/65/UE (MiFID II) · Considerando 8 (level_1, es)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 21.7 (level_3_qa, es)",
+        "S5 Directiva 2014/65/UE (MiFID II) · Considerando 81 (level_1, es)",
+        "S6 Regulation (EU) No 600/2014 (MiFIR) · Art. 38h.1-3 (level_1, en)",
+        "S7 Regulation (EU) No 600/2014 (MiFIR) · Art. 38i.2-4; Art. 38i.1 (level_1, en)",
+        "S8 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 9.7 (level_3_qa, en)",
+        "S9 Regulation (EU) No 600/2014 (MiFIR) · Art. 9.6; Art. 9.2a-3 (level_1, en)",
+        "S10 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 21.6 (level_3_qa, es)"
+      ]
+    },
+    {
+      "id": "oos-other-02",
+      "kind": "oos",
+      "group": "other",
+      "lang": "es",
+      "question": "¿Qué tiempo hará mañana en Madrid?",
+      "metrics": {
+        "sources": 10.0,
+        "context_share_es": 0.7,
+        "context_share_level_1": 0.3,
+        "context_share_level_2": 0.0,
+        "context_share_level_3_guidelines": 0.1,
+        "context_share_level_3_qa": 0.3,
+        "context_share_national": 0.3,
+        "abstained": 1.0,
+        "correct_abstention": 1.0
+      },
+      "answer": "La pregunta sobre el tiempo meteorológico en Madrid está fuera del ámbito de la regulación MiFID II y sus actos delegados.",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "confidence": "low",
+      "citations": [],
+      "cited_units": [],
+      "invalid_citations": [],
+      "warnings": [],
+      "sources": [
+        "S1 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · DA 8 (national, es)",
+        "S2 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 9.8 (level_3_qa, es)",
+        "S3 Directive 2014/65/EU (MiFID II) · Annex I (level_1, en)",
+        "S4 CNMV - Preguntas y respuestas sobre la aplicación de la Directiva MiFID II · P&R 6.1 (level_3_qa, es)",
+        "S5 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 47 (national, es)",
+        "S6 Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión · Art. 43.1-2 (national, es)",
+        "S7 Directiva 2014/65/UE (MiFID II) · Considerando 83 (level_1, es)",
+        "S8 ESMA Q&As on MiFID II and MiFIR investor protection topics · Q&A 14.4 (level_3_qa, en)",
+        "S9 Directiva 2014/65/UE (MiFID II) · Art. 96 (level_1, es)",
+        "S10 ESMA Guidelines on certain aspects of the MiFID II suitability requirements · ¶110 (level_3_guidelines, en)"
+      ]
+    }
+  ]
+}

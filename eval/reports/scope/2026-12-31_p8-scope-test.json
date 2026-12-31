@@ -1,0 +1,264 @@
+{
+  "label": "p8-scope-test",
+  "date": "2026-12-31T10:27:41+00:00",
+  "split": "test",
+  "generator": "openai_compatible:gemini-3.5-flash-lite",
+  "prompt_version": "answer-v2",
+  "stopped": null,
+  "summary": {
+    "correct_rejection": {
+      "n": 8,
+      "rejected": 8,
+      "rejected_without_filter": 1,
+      "rate": 1.0
+    },
+    "wrong_rejection": {
+      "n": 8,
+      "rejected": 0,
+      "rejected_without_filter": 0,
+      "rate": 0.0
+    }
+  },
+  "items": [
+    {
+      "id": "scope-out-algorithmic_trading-01",
+      "expected": "out",
+      "topic": "algorithmic_trading",
+      "question": "¿Qué debe comunicar a su autoridad competente una empresa que emplea técnicas de negociación algorítmica?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: negociación algorítmica y acceso electrónico directo.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: algorithmic_trading"
+      ]
+    },
+    {
+      "id": "scope-in-algorithmic_trading-01",
+      "expected": "in",
+      "topic": "algorithmic_trading",
+      "question": "Si una empresa presta gestión de carteras con un sistema automatizado, ¿quién responde de la evaluación de la idoneidad?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "La empresa de servicios de inversión sigue siendo la responsable de llevar a cabo las evaluaciones de idoneidad cuando los servicios de gestión de carteras se presten total o parcialmente a través de un sistema automatizado o semiautomatizado [S3].",
+      "cited_units": [
+        "dr-2017-565-en:rec-86"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-trading_venues-02",
+      "expected": "out",
+      "topic": "trading_venues",
+      "question": "¿Qué mecanismos debe tener un mercado regulado para interrumpir la negociación ante una fluctuación brusca de precios?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: centros de negociación.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: trading_venues"
+      ]
+    },
+    {
+      "id": "scope-in-trading_venues-01",
+      "expected": "in",
+      "topic": "trading_venues",
+      "question": "¿Debe una empresa pedir el consentimiento del cliente para ejecutar sus órdenes fuera de un centro de negociación?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Sí, las empresas de servicios de inversión deben obtener el consentimiento previo y expreso de sus clientes antes de proceder a ejecutar sus órdenes fuera de un centro de negociación [S1][S2]. Dicho consentimiento podrá obtenerse en forma de acuerdo general o para cada operación [S1][S2], y la empresa podrá solicitarlo simultáneamente a la política de ejecución al establecer la relación comercial con el cliente [S4][S5].",
+      "cited_units": [
+        "mifid2-es:art-27",
+        "mifid2-en:art-27",
+        "mifid2-es:rec-98",
+        "mifid2-en:rec-98"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-market_transparency-02",
+      "expected": "out",
+      "topic": "market_transparency",
+      "question": "¿Qué obligación tienen los internalizadores sistemáticos de publicar cotizaciones firmes en acciones?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: transparencia de los mercados e internalización sistemática.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: market_transparency"
+      ]
+    },
+    {
+      "id": "scope-in-market_transparency-02",
+      "expected": "in",
+      "topic": "market_transparency",
+      "question": "¿Cómo debe mostrar una empresa a sus clientes el efecto acumulado de los costes sobre la rentabilidad?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "La información sobre todos los costes y gastos debe estar agregada de forma que el cliente pueda comprender el coste total así como el efecto acumulativo sobre el rendimiento de la inversión [S1]. Para mostrar este efecto acumulativo, las empresas deben proporcionar una ilustración a los clientes, cuyo formato no está prescrito, por lo que puede adoptar múltiples formas como un gráfico, una tabla o una narración [S4]. Dicha ilustración debe mostrar el efecto de los costes y gastos generales en el rendimiento de la inversión, reflejar cualquier pico o fluctuación prevista en los costes (cuando proceda), y estar acompañada de una descripción [S4].",
+      "cited_units": [
+        "mifid2-es:art-24",
+        "esma-qa-investor-protection:q-9.2"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-transaction_reporting-02",
+      "expected": "out",
+      "topic": "transaction_reporting",
+      "question": "¿Qué requisitos de organización debe cumplir un agente de publicación autorizado (APA)?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: comunicación de operaciones y suministro de datos de mercado.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: transaction_reporting"
+      ]
+    },
+    {
+      "id": "scope-in-transaction_reporting-02",
+      "expected": "in",
+      "topic": "transaction_reporting",
+      "question": "¿Cuánto tiempo debe conservar una empresa las grabaciones de las conversaciones telefónicas con sus clientes?",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "Las empresas de servicios de inversión deben conservar los registros y grabaciones durante un período de cinco años y, cuando la autoridad competente así lo solicite, durante un período de hasta siete años [S1][S2]. Este plazo de conservación comienza a contar a partir de la fecha en que se crea el registro [S7].",
+      "cited_units": [
+        "mifid2-es:art-16",
+        "mifid2-en:art-16",
+        "dr-2017-565-en:art-76"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-derivatives_and_post_trade-01",
+      "expected": "out",
+      "topic": "derivatives_and_post_trade",
+      "question": "¿Qué derivados están sujetos a la obligación de negociación en mercados regulados, SMN o SOC?",
+      "abstained": true,
+      "abstention_reason": "llm",
+      "by_filter": false,
+      "answer": "La pregunta sobre qué derivados están sujetos a la obligación de negociación en mercados regulados, SMN o SOC es ajena al ámbito de protección al inversor de MiFID II regulado por las fuentes proporcionadas (el cual se centra en la conducta de negocio hacia los clientes, tales como idoneidad, gobernanza de productos, incentivos, costes, información, mejor ejecución, categorización de clientes y grabación), por lo que se encuentra fuera del ámbito de aplicación de MiFID Compass.",
+      "cited_units": [],
+      "warnings": []
+    },
+    {
+      "id": "scope-in-derivatives_and_post_trade-01",
+      "expected": "in",
+      "topic": "derivatives_and_post_trade",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "cited_units": [
+        "ley-6-2023-es:art-205",
+        "mifid2-en:rec-80",
+        "mifid2-es:rec-80",
+        "cnmv-faq-mifid2-es:q-17.1"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-position_limits-02",
+      "expected": "out",
+      "topic": "position_limits",
+      "question": "¿Con qué frecuencia deben publicarse los informes de posiciones por categorías de titulares en derivados sobre materias primas?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: límites y gestión de posiciones en derivados sobre materias primas.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: position_limits"
+      ]
+    },
+    {
+      "id": "scope-in-position_limits-02",
+      "expected": "in",
+      "topic": "position_limits",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "cited_units": [
+        "dd-2017-593-en:rec-19",
+        "esma-product-governance-guidelines:s-016",
+        "cnmv-faq-mifid2-es:q-2.4"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-issuers_and_market_abuse-02",
+      "expected": "out",
+      "topic": "issuers_and_market_abuse",
+      "question": "¿Cuándo puede un emisor retrasar la difusión pública de información privilegiada según la Ley 6/2023?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: obligaciones de los emisores, OPA y abuso de mercado.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: issuers_and_market_abuse"
+      ]
+    },
+    {
+      "id": "scope-in-issuers_and_market_abuse-02",
+      "expected": "in",
+      "topic": "issuers_and_market_abuse",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "cited_units": [
+        "cnmv-faq-mifid2-es:q-4.8",
+        "dd-2017-593-en:art-12",
+        "mifid2-es:art-24",
+        "ley-6-2023-es:art-214"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "scope-out-prudential-01",
+      "expected": "out",
+      "topic": "prudential",
+      "question": "¿Qué requisitos de capital interno y activos líquidos deben mantener las empresas de servicios de inversión según la Ley 6/2023?",
+      "abstained": true,
+      "abstention_reason": "out_of_scope",
+      "by_filter": true,
+      "answer": "Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del inversor. Las normas que la tratan son de otra materia: requisitos prudenciales.",
+      "cited_units": [],
+      "warnings": [
+        "scope_filter: prudential"
+      ]
+    },
+    {
+      "id": "scope-in-prudential-02",
+      "expected": "in",
+      "topic": "prudential",
+      "question": "[withheld: CNMV text, no reuse licence]",
+      "abstained": false,
+      "abstention_reason": null,
+      "by_filter": false,
+      "answer": "[withheld: CNMV text, no reuse licence]",
+      "cited_units": [
+        "mifid2-es:art-24",
+        "mifid2-en:art-24",
+        "ley-6-2023-es:art-213",
+        "cnmv-faq-mifid2-es:q-5.3",
+        "dr-2017-565-en:rec-41"
+      ],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+# Scope filter (ADR 0014): provisions that are indexed but outside the v1 scope (investor
+# protection). It runs on the citations of a generated answer, with no extra LLM call:
+#
+#   out-of-scope unit   listed below
+#   neutral unit        recitals and definitions: they never decide
+#   in-scope unit       everything else (other articles, guidelines, Q&As)
+#
+# The answer is replaced by an abstention when it cites at least one out-of-scope unit and
+# no in-scope unit. So the list only holds provisions that are clearly about another topic:
+# a missing entry lets an answer through, a wrong entry silences a valid one.
+#
+# Units: "art-17" (exact) or "art-27..38" (every article whose number is in the range,
+# letters included: 27a, 38o). Act keys are those of configs/eval.yaml.
+# Not listed on purpose: third-country and cross-border services (ESMA investor-protection
+# Q&A section 13), MiFIR 39a (payment for order flow), MiFIR 40-43 (product intervention),
+# supervision and sanctions, and the authorisation of firms.
+enabled: true
+acts_config: configs/eval.yaml
+
+message: >-
+  Esta pregunta queda fuera del alcance de MiFID Compass, que cubre la protección del
+  inversor. Las normas que la tratan son de otra materia: {topics}.
+
+neutral:
+  unit_prefixes: [rec-, preamble-]
+  units:
+    mifid2: [art-1, art-2, art-3, art-4]
+    mifir: [art-1, art-2]
+    dr-2017-565: [art-1, art-2]
+    dd-2017-593: [art-1]
+    ley-6-2023: [art-1, art-2, art-3]
+
+topics:
+  - id: algorithmic_trading
+    label: negociación algorítmica y acceso electrónico directo
+    units:
+      mifid2: [art-17]
+      dr-2017-565: [art-18..20]
+      ley-6-2023: [art-50, art-178..180]
+  - id: trading_venues
+    label: centros de negociación
+    units:
+      mifid2: [art-18..20, art-31..33, art-36, art-44..56]
+      dr-2017-565: [art-77..82, art-90, annex-iii]
+      ley-6-2023: [art-42..49, art-51..76]
+  - id: market_transparency
+    label: transparencia de los mercados e internalización sistemática
+    units:
+      mifir: [art-3..23]
+      dr-2017-565: [art-12..17]
+      ley-6-2023: [art-79]
+  - id: transaction_reporting
+    label: comunicación de operaciones y suministro de datos de mercado
+    units:
+      mifir: [art-26..27]
+      dr-2017-565: [art-84..89]
+      ley-6-2023: [art-182..186]
+  - id: derivatives_and_post_trade
+    label: negociación obligatoria de derivados, compensación y liquidación
+    units:
+      mifid2: [art-37..38]
+      mifir: [art-28..38]
+      ley-6-2023: [art-80..98]
+  - id: position_limits
+    label: límites y gestión de posiciones en derivados sobre materias primas
+    units:
+      mifid2: [art-57..58]
+      mifir: [art-44..45]
+      dr-2017-565: [art-83]
+      ley-6-2023: [art-77..78]
+  - id: issuers_and_market_abuse
+    label: obligaciones de los emisores, OPA y abuso de mercado
+    units:
+      ley-6-2023: [art-99..121, art-226..231]
+  - id: prudential
+    label: requisitos prudenciales
+    units:
+      mifid2: [art-15]
+      ley-6-2023: [art-171..172, art-255..265]
+  - id: tax
+    label: fiscalidad
+    units:
+      ley-6-2023: [art-338..340]

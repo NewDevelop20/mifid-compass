@@ -1,0 +1,37 @@
+# Phase 8 experiment: prompt answer-v3 (statements with their sources; the code writes the
+# markers), for open models that forget the markers. Everything else = configs/generation.yaml.
+
+# Answer generation (ADR 0010): retrieval output -> numbered sources -> cited JSON answer.
+# The prompt lives in src/mifid_compass/generation/prompts.py (PROMPT_VERSION).
+
+# Chunks asked to the retrieval (configs/retrieval.yaml). Retrieval returns chunks, and the
+# chunks of one unit stay together (an article can bring 4-5 children), so k must be well
+# above max_sources: 50 is the depth the Phase 4 metrics were measured at (eval.yaml
+# retrieve_depth) and its R@10 counts the first 10 *units*, i.e. max_sources below.
+k: 50
+
+# System prompt version (generation/prompts.py PROMPTS); recorded in every answer.
+prompt_version: answer-v3
+
+context:
+  # children: the retrieved children of each unit (precise, short)
+  # parents:  the whole unit (more context, more tokens); compare both in Phase 6
+  mode: children
+  max_sources: 10   # units shown to the LLM as [S1]..[Sn]
+  max_tokens: 8000  # approx. tokens of source text in total (~4 chars per token)
+
+# Ask the provider for a JSON object (OpenAI-compatible response_format, Ollama format).
+# Set to false if a provider rejects it: the parser also accepts JSON in code fences.
+json_mode: true
+
+# Extra turns when the reply is not valid JSON (the error is sent back to the model).
+repair_attempts: 1
+
+# Shown when there is no context or the answer has no valid citation.
+abstention_message: >-
+  No encuentro en las fuentes indexadas información suficiente para responder con citas a
+  esta pregunta.
+
+# Scope filter (ADR 0014): replaces an answer that cites only provisions outside the v1
+# scope (trading venues, transparency, position limits...). null = off.
+scope_config: configs/scope.yaml

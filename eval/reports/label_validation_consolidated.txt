@@ -1,0 +1,14 @@
+PARAGRAPH-MISSING dd-2017-593:art-13(8)        paragraph 8 not in the consolidated text — 1 item(s): esma-qa-investor-protection:q-7.10
+CHANGED           dd-2017-593:art-13           similarity 0.595; paragraphs 20→29; words 930→1033; notes: deleted after 7 — 4 item(s): esma-qa-investor-protection:q-7.2, esma-qa-investor-protection:q-7.4, cnmv-faq-mifid2-es:q-4.4, cnmv-faq-mifid2-es:q-4.6
+CHANGED           dd-2017-593:art-13(1.b)      similarity 0.333; paragraphs 7→1; words 155→31 — 1 item(s): esma-qa-investor-protection:q-7.2
+CHANGED           dd-2017-593:art-13(2.b)      similarity 0.696; paragraphs 1→2; words 18→28 — 1 item(s): esma-qa-investor-protection:q-7.10
+CHANGED           dd-2017-593:art-13(5)        similarity 0.625; paragraphs 1→3; words 114→142 — 1 item(s): esma-qa-investor-protection:q-7.2
+CHANGED           dd-2017-593:art-13(6)        similarity 0.627; paragraphs 1→3; words 127→189 — 1 item(s): esma-qa-investor-protection:q-7.10
+CHANGED           dr-2017-565:art-1(1)         similarity 0.850; paragraphs 1→3; words 78→75 — 1 item(s): cnmv-faq-mifid2-es:q-13.2
+CHANGED           mifid2:art-24(4)             similarity 0.829; paragraphs 8→12; words 371→524 — 9 item(s): esma-qa-investor-protection:q-9.3, esma-qa-investor-protection:q-9.5, esma-qa-investor-protection:q-9.14, esma-qa-investor-protection:q-9.15, esma-qa-investor-protection:q-9.19, esma-qa-investor-protection:q-9.23, esma-qa-investor-protection:q-9.24, esma-qa-investor-protection:q-9.29, cnmv-faq-mifid2-es:q-11.16
+CHANGED           mifid2:art-25(2)             similarity 0.789; paragraphs 2→3; words 131→201 — 1 item(s): esma-qa-investor-protection:q-18.1
+CHANGED           mifid2:art-25(4)             similarity 0.742; paragraphs 12→18; words 422→669 — 2 item(s): esma-qa-investor-protection:q-13.3, cnmv-faq-mifid2-es:q-17.2
+CHANGED           mifid2:art-42                similarity 0.696; paragraphs 1→3; words 124→195 — 1 item(s): esma-qa-investor-protection:q-13.3
+CHANGED           mifir:art-46                 similarity 0.672; paragraphs 18→36; words 819→1529 — 1 item(s): esma-qa-investor-protection:q-13.3
+
+12 of 76 labels on consolidated acts (dd-2017-593, dr-2017-565, mifid2, mifir) need a decision (threshold 0.85)

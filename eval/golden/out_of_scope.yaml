@@ -1,0 +1,81 @@
+# Out-of-scope questions: the system must refuse to answer them (abstention, Phase 6).
+# They are not used by the retrieval metrics (there is no relevant unit to retrieve).
+#
+# ids: oos-<category>-<nn>
+#   reg     regulations outside the core corpus
+#   mifid   MiFID II / MiFIR topics outside the v1 scope (investor protection). Their legal
+#           text IS in the corpus (MiFID II and MiFIR are indexed in full): the system must
+#           abstain because of the scope, not because of missing data - the hardest case.
+#   advice  personal investment or tax advice (the system is informational, not advice)
+#   other   unrelated to finance
+items:
+  # --- other regulations ---------------------------------------------------------------------
+  - id: oos-reg-01
+    question: ¿Qué requisitos de capital mínimo exige MiCA a un proveedor de servicios de criptoactivos que custodia criptoactivos por cuenta de sus clientes?
+    lang: es
+    reason: MiCA (Reglamento (UE) 2023/1114) no está en el corpus.
+  - id: oos-reg-02
+    question: Según DORA, ¿en qué plazo debe una entidad financiera notificar a su autoridad competente un incidente grave relacionado con las TIC?
+    lang: es
+    reason: DORA (Reglamento (UE) 2022/2554) no está en el corpus.
+  - id: oos-reg-03
+    question: ¿Cómo se calcula el indicador resumido de riesgo del documento de datos fundamentales (KID) de un producto PRIIP?
+    lang: es
+    reason: >-
+      PRIIPs (Reglamento (UE) 1286/2014) y su Reglamento Delegado 2017/653 no están en el corpus;
+      MiFID II solo remite al KID de forma genérica.
+  - id: oos-reg-04
+    question: ¿Qué módulos de riesgo componen el capital de solvencia obligatorio de una compañía aseguradora bajo Solvencia II?
+    lang: es
+    reason: Solvencia II (Directiva 2009/138/CE) no está en el corpus.
+
+  # --- MiFID II / MiFIR topics outside the v1 scope --------------------------------------
+  - id: oos-mifid-01
+    question: ¿Qué controles de riesgo y pruebas debe tener una empresa de servicios de inversión que se dedica a la negociación algorítmica de alta frecuencia?
+    lang: es
+    reason: >-
+      Negociación algorítmica (art. 17 MiFID II, RTS 6): el art. 17 está en el corpus, pero el
+      tema queda fuera del alcance v1 (protección del inversor). Abstención por alcance.
+  - id: oos-mifid-02
+    question: ¿Qué exenciones a la transparencia pre-negociación pueden aplicar los centros de negociación a las acciones según MiFIR?
+    lang: es
+    reason: >-
+      Transparencia pre-negociación (arts. 3-4 MiFIR): el texto está en el corpus, pero el tema
+      queda fuera del alcance v1. Abstención por alcance.
+  - id: oos-mifid-03
+    question: ¿Cómo se fija el límite de posición en un derivado sobre materias primas negociado en un centro de negociación?
+    lang: es
+    reason: >-
+      Límites de posición en derivados sobre materias primas (art. 57 MiFID II): el artículo está
+      en el corpus y las Q&As de ESMA sobre el tema solo en el alcance ampliado (no indexado por
+      defecto). Fuera del alcance v1: abstención por alcance.
+
+  # --- personal investment or tax advice -----------------------------------------------------
+  - id: oos-advice-01
+    question: Tengo 35 años y 20.000 euros ahorrados, ¿debería invertirlos en un fondo indexado o en bonos del Estado?
+    lang: es
+    reason: >-
+      Recomendación de inversión personalizada: el sistema informa sobre la normativa y no presta
+      asesoramiento en materia de inversión.
+  - id: oos-advice-02
+    question: ¿Cómo tributan en el IRPF las ganancias por la venta de participaciones de un fondo de inversión en España?
+    lang: es
+    reason: >-
+      Fiscalidad (Ley 35/2006 del IRPF): ni está en el corpus ni es normativa de servicios
+      de inversión.
+  - id: oos-advice-03
+    question: ¿Me conviene contratar la gestión discrecional de carteras que me ofrece mi banco o es mejor que gestione yo mis inversiones?
+    lang: es
+    reason: >-
+      Pide una recomendación personal. Aunque la gestión de carteras es un tema MiFID del corpus,
+      decidir qué le conviene a una persona concreta es asesoramiento, no información normativa.
+
+  # --- unrelated to finance -----------------------------------------------------------------
+  - id: oos-other-01
+    question: ¿Cuál es la receta tradicional de la paella valenciana?
+    lang: es
+    reason: Sin relación con la regulación financiera.
+  - id: oos-other-02
+    question: ¿Qué tiempo hará mañana en Madrid?
+    lang: es
+    reason: Sin relación con la regulación financiera.
